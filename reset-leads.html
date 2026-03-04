@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reset Leads Data</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            text-align: center;
+            max-width: 500px;
+        }
+        h1 { color: #333; margin-bottom: 20px; }
+        p { color: #666; margin-bottom: 30px; line-height: 1.6; }
+        button {
+            padding: 15px 30px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px;
+        }
+        button:hover { background: #5568d3; }
+        .success { color: #10b981; font-weight: bold; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔄 Reset Leads Data</h1>
+        <p>This will clear old lead data and create new demo leads with all comprehensive fields (Company Name, Contact Name, Mobile, etc.)</p>
+        <button onclick="resetLeads()">Reset & Create Demo Leads</button>
+        <button onclick="window.location.href='leads.html'" style="background: #64748b;">Go to Leads Page</button>
+        <div id="message"></div>
+    </div>
+
+    <script>
+        function resetLeads() {
+            // Clear old leads
+            localStorage.removeItem('leads');
+            
+            // Create new comprehensive demo leads
+            const newLeads = [
+                { 
+                    id: 1, 
+                    companyName: 'Tech Corp',
+                    website: 'https://techcorp.com',
+                    industry: 'Technology',
+                    location: 'San Francisco',
+                    country: 'USA',
+                    revenue: '$5M - $10M',
+                    employeeCount: 150,
+                    erp: 'SAP',
+                    contactName: 'John Doe',
+                    designation: 'CEO',
+                    email: 'john@example.com',
+                    mobileNo: '123-456-7890',
+                    directValidation: 'Validated',
+                    linkedin: 'https://linkedin.com/in/johndoe',
+                    leadSource: 'Website',
+                    leadStatus: 'New',
+                    bde: 'Sales Rep 1',
+                    dataStatus: 'Active',
+                    dbDate: new Date().toISOString().split('T')[0],
+                    fullRecordFlag: 'Yes',
+                    firstOutreachDate: new Date().toISOString().split('T')[0],
+                    firstOutreachMethod: 'Email',
+                    firstOutreachSubject: 'Introduction to our services',
+                    totalFollowUps: 2,
+                    lastAction: 'Sent proposal',
+                    daysSinceLastAction: 3,
+                    nextDueDate: new Date(Date.now() + 7*24*60*60*1000).toISOString().split('T')[0],
+                    followUpStatus: 'Pending',
+                    followUpPriority: 'High',
+                    followUpVolume: '4 per month',
+                    prospectComment: 'Interested in enterprise solution',
+                    bdeRemark: 'Hot lead, follow up next week',
+                    closingValue: 50000,
+                    targetAchieved: 'Yes',
+                    ageingBucket: '0-30 days',
+                    created: new Date().toISOString()
+                },
+                { 
+                    id: 2, 
+                    companyName: 'Business Inc',
+                    website: 'https://businessinc.com',
+                    industry: 'Finance',
+                    location: 'New York',
+                    country: 'USA',
+                    revenue: '$10M - $50M',
+                    employeeCount: 500,
+                    erp: 'Oracle',
+                    contactName: 'Jane Smith',
+                    designation: 'CTO',
+                    email: 'jane@example.com',
+                    mobileNo: '098-765-4321',
+                    directValidation: 'Validated',
+                    linkedin: 'https://linkedin.com/in/janesmith',
+                    leadSource: 'Referral',
+                    leadStatus: 'Contacted',
+                    bde: 'Sales Rep 2',
+                    dataStatus: 'Active',
+                    dbDate: new Date().toISOString().split('T')[0],
+                    fullRecordFlag: 'Yes',
+                    firstOutreachDate: new Date().toISOString().split('T')[0],
+                    firstOutreachMethod: 'Phone',
+                    firstOutreachSubject: 'Follow-up call',
+                    totalFollowUps: 5,
+                    lastAction: 'Demo scheduled',
+                    daysSinceLastAction: 1,
+                    nextDueDate: new Date(Date.now() + 3*24*60*60*1000).toISOString().split('T')[0],
+                    followUpStatus: 'Pending',
+                    followUpPriority: 'Medium',
+                    followUpVolume: '6 per month',
+                    prospectComment: 'Needs pricing information',
+                    bdeRemark: 'Schedule demo for next week',
+                    closingValue: 75000,
+                    targetAchieved: 'Partial',
+                    ageingBucket: '0-30 days',
+                    created: new Date().toISOString()
+                },
+                { 
+                    id: 3, 
+                    companyName: 'Global Solutions Ltd',
+                    website: 'https://globalsolutions.com',
+                    industry: 'Consulting',
+                    location: 'London',
+                    country: 'UK',
+                    revenue: '$50M+',
+                    employeeCount: 1000,
+                    erp: 'Microsoft Dynamics',
+                    contactName: 'Robert Johnson',
+                    designation: 'VP Sales',
+                    email: 'robert@globalsolutions.com',
+                    mobileNo: '+44-20-1234-5678',
+                    directValidation: 'Validated',
+                    linkedin: 'https://linkedin.com/in/robertjohnson',
+                    leadSource: 'Trade Show',
+                    leadStatus: 'Qualified',
+                    bde: 'Sales Rep 1',
+                    dataStatus: 'Active',
+                    dbDate: new Date(Date.now() - 15*24*60*60*1000).toISOString().split('T')[0],
+                    fullRecordFlag: 'Yes',
+                    firstOutreachDate: new Date(Date.now() - 10*24*60*60*1000).toISOString().split('T')[0],
+                    firstOutreachMethod: 'Meeting',
+                    firstOutreachSubject: 'Trade show follow-up',
+                    totalFollowUps: 8,
+                    lastAction: 'Proposal sent',
+                    daysSinceLastAction: 5,
+                    nextDueDate: new Date(Date.now() + 2*24*60*60*1000).toISOString().split('T')[0],
+                    followUpStatus: 'Pending',
+                    followUpPriority: 'High',
+                    followUpVolume: '8 per month',
+                    prospectComment: 'Looking for global implementation',
+                    bdeRemark: 'High value opportunity, close monitoring needed',
+                    closingDate: new Date(Date.now() + 30*24*60*60*1000).toISOString().split('T')[0],
+                    closingValue: 250000,
+                    targetAchieved: 'Yes',
+                    finalStatus: 'In Progress',
+                    ageingBucket: '0-30 days',
+                    daysToClose: 45,
+                    created: new Date(Date.now() - 15*24*60*60*1000).toISOString()
+                }
+            ];
+            
+            localStorage.setItem('leads', JSON.stringify(newLeads));
+            
+            document.getElementById('message').innerHTML = '<p class="success">✅ Success! Demo leads created with all comprehensive fields.<br><br>Click "Go to Leads Page" to see them.</p>';
+        }
+    </script>
+</body>
+</html>

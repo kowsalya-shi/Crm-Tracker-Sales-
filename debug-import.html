@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Import - CRM Tracker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            background: #0f172a;
+            color: #f1f5f9;
+        }
+        .card {
+            background: #1e293b;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        h1 { color: #3b82f6; }
+        h2 { color: #60a5fa; margin-top: 0; }
+        button {
+            background: #1e40af;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 5px;
+            font-size: 14px;
+        }
+        button:hover { background: #1e3a8a; }
+        .success { color: #10b981; font-weight: bold; }
+        .error { color: #ef4444; font-weight: bold; }
+        .warning { color: #f59e0b; font-weight: bold; }
+        pre {
+            background: #0f172a;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            max-height: 400px;
+            overflow-y: auto;
+            font-size: 12px;
+        }
+        input[type="file"] {
+            margin: 10px 0;
+            padding: 10px;
+            background: #334155;
+            border: 1px solid #475569;
+            border-radius: 6px;
+            color: #f1f5f9;
+        }
+        .step {
+            background: #334155;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 6px;
+            border-left: 4px solid #3b82f6;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>🔍 Import Debug Tool</h1>
+        <p>This tool will help you find out why your Excel import isn't working.</p>
+    </div>
+
+    <div class="card">
+        <h2>Step 1: Check if SheetJS Library is Loaded</h2>
+        <button onclick="checkLibrary()">Check Library</button>
+        <div id="libraryStatus"></div>
+    </div>
+
+    <div class="card">
+        <h2>Step 2: Test Reading Your Excel File</h2>
+        <input type="file" id="testFile" accept=".xlsx,.xls,.csv">
+        <button onclick="testReadFile()">Test Read File</button>
+        <div id="readStatus"></div>
+    </div>
+
+    <div class="card">
+        <h2>Step 3: Check Current Leads in Storage</h2>
+        <button onclick="checkCurrentLeads()">View Current Leads</button>
+        <button onclick="countLeads()">Count Leads</button>
+        <div id="leadsStatus"></div>
+    </div>
+
+    <div class="card">
+        <h2>Step 4: Test Import Function</h2>
+        <input type="file" id="importFile" accept=".xlsx,.xls,.csv">
+        <button onclick="testImport()">Test Import (With Debug)</button>
+        <div id="importStatus"></div>
+    </div>
+
+    <div class="card">
+        <h2>Step 5: Clear Data and Try Again</h2>
+        <p class="warning">⚠️ This will delete all leads!</p>
+        <button onclick="clearLeads()" style="background: #dc2626;">Clear All Leads</button>
+        <div id="clearStatus"></div>
+    </div>
+
+    <div class="card">
+        <h2>Quick Fixes:</h2>
+        <div class="step">
+            <strong>Fix 1: Hard Refresh</strong>
+            <p>Press Ctrl + Shift + R to reload the page without cache</p>
+        </div>
+        <div class="step">
+            <strong>Fix 2: Check Console</strong>
+            <p>Press F12, go to Console tab, look for error messages</p>
+        </div>
+        <div class="step">
+            <strong>Fix 3: Clear Browser Data</strong>
+            <button onclick="clearAllData()">Clear All Browser Data</button>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script>
+        function checkLibrary() {
+            const output = document.getElementById('libraryStatus');
+            if (typeof XLSX !== 'undefined') {
+                output.innerHTML = '<p class="success">✓ SheetJS library is loaded correctly!</p>' +
+                    '<p>Version: ' + (XLSX.version || 'Unknown') + '</p>';
+            } else {
+                output.innerHTML = '<p class="error">✗ SheetJS library is NOT loaded!</p>' +
+                    '<p>This is why import is not working. Refresh the page.</p>';
+            }
+        }
+
+        function testReadFile() {
+            const fileInput = document.getElementById('testFile');
+            const file = fileInput.files[0];
+            const output = document.getElementById('readStatus');
+            
+            if (!file) {
+                output.innerHTML = '<p class="error">Please select a file first!</p>';
+                return;
+            }
+
+            if (typeof XLSX === 'undefined') {
+                output.innerHTML = '<p class="error">SheetJS library not loaded!</p>';
+                return;
+            }
+
+            const reader = new FileReader();
+            
+            reader.onload = function(e) {
+                try {
+                    const data = new Uint8Array(e.target.result);
+                    const workbook = XLSX.read(data, { type: 'array' });
+                    
+                    const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+                    const jsonData = XLSX.utils.sheet_to_json(firstSheet);
+                    
+                    output.innerHTML = '<p class="success">✓ File read successfully!</p>' +
+                        '<p>Sheet name: ' + workbook.SheetNames[0] + '</p>' +
+                        '<p>Rows found: ' + jsonData.length + '</p>' +
+                        '<p>Columns: ' + Object.keys(jsonData[0] || {}).length + '</p>' +
+                        '<h3>Column Names:</h3>' +
+                        '<pre>' + JSON.stringify(Object.keys(jsonData[0] || {}), null, 2) + '</pre>' +
+                        '<h3>First Row Data:</h3>' +
+                        '<pre>' + JSON.stringify(jsonData[0], null, 2) + '</pre>';
+                    
+                } catch (error) {
+                    output.innerHTML = '<p class="error">✗ Error reading file: ' + error.message + '</p>';
+                }
+            };
+            
+            reader.readAsArrayBuffer(file);
+        }
+
+        function checkCurrentLeads() {
+            const leads = JSON.parse(localStorage.getItem('leads') || '[]');
+            const output = document.getElementById('leadsStatus');
+            output.innerHTML = '<h3>Current Leads in Storage:</h3>' +
+                '<p>Total: ' + leads.length + '</p>' +
+                '<pre>' + JSON.stringify(leads, null, 2) + '</pre>';
+        }
+
+        function countLeads() {
+            const leads = JSON.parse(localStorage.getItem('leads') || '[]');
+            const output = document.getElementById('leadsStatus');
+            output.innerHTML = '<p class="success">Total Leads: ' + leads.length + '</p>';
+        }
+
+        function testImport() {
+            const fileInput = document.getElementById('importFile');
+            const file = fileInput.files[0];
+            const output = document.getElementById('importStatus');
+            
+            if (!file) {
+                output.innerHTML = '<p class="error">Please select a file first!</p>';
+                return;
+            }
+
+            if (typeof XLSX === 'undefined') {
+                output.innerHTML = '<p class="error">SheetJS library not loaded!</p>';
+                return;
+            }
+
+            const reader = new FileReader();
+            
+            reader.onload = async function(e) {
+                try {
+                    output.innerHTML = '<p>Reading file...</p>';
+                    
+                    const data = new Uint8Array(e.target.result);
+                    const workbook = XLSX.read(data, { type: 'array' });
+                    const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+                    const jsonData = XLSX.utils.sheet_to_json(firstSheet);
+                    
+                    output.innerHTML += '<p class="success">✓ File read: ' + jsonData.length + ' rows</p>';
+                    
+                    // Get current leads
+                    const currentLeads = JSON.parse(localStorage.getItem('leads') || '[]');
+                    output.innerHTML += '<p>Current leads before import: ' + currentLeads.length + '</p>';
+                    
+                    // Import leads
+                    let imported = 0;
+                    const newLeads = [...currentLeads];
+                    
+                    for (const row of jsonData) {
+                        const lead = {
+                            id: Date.now() + Math.random(),
+                            companyId: parseInt(localStorage.getItem('currentCompanyId') || '1'),
+                            companyName: row['Company Name'] || row['companyName'] || row['company'] || '',
+                            contactName: row['Contact Name'] || row['contactName'] || row['name'] || '',
+                            email: row['Email'] || row['email'] || '',
+                            mobileNo: row['Mobile No'] || row['mobileNo'] || row['Mobile'] || row['phone'] || '',
+                            website: row['Website'] || row['website'] || '',
+                            industry: row['Industry'] || row['industry'] || '',
+                            location: row['Location'] || row['location'] || '',
+                            country: row['Country'] || row['country'] || '',
+                            leadStatus: row['Lead Status'] || row['leadStatus'] || 'New',
+                            leadSource: row['Lead Source'] || row['leadSource'] || 'Website',
+                            bde: row['BDE'] || row['bde'] || 'Unassigned',
+                            created: new Date().toISOString()
+                        };
+                        
+                        newLeads.push(lead);
+                        imported++;
+                        
+                        output.innerHTML += '<p>Imported: ' + lead.companyName + ' - ' + lead.contactName + '</p>';
+                    }
+                    
+                    // Save to localStorage
+                    localStorage.setItem('leads', JSON.stringify(newLeads));
+                    
+                    output.innerHTML += '<p class="success">✓ Successfully imported ' + imported + ' leads!</p>';
+                    output.innerHTML += '<p>Total leads now: ' + newLeads.length + '</p>';
+                    output.innerHTML += '<p class="warning">Now refresh the leads page to see the data!</p>';
+                    
+                } catch (error) {
+                    output.innerHTML += '<p class="error">✗ Error: ' + error.message + '</p>';
+                    console.error('Import error:', error);
+                }
+            };
+            
+            reader.readAsArrayBuffer(file);
+        }
+
+        function clearLeads() {
+            if (confirm('Are you sure? This will delete all leads!')) {
+                localStorage.setItem('leads', '[]');
+                document.getElementById('clearStatus').innerHTML = '<p class="success">✓ All leads cleared!</p>';
+            }
+        }
+
+        function clearAllData() {
+            if (confirm('Clear ALL browser data? This will log you out!')) {
+                localStorage.clear();
+                alert('All data cleared! Refresh the page.');
+                location.reload();
+            }
+        }
+
+        // Auto-check library on load
+        window.onload = function() {
+            checkLibrary();
+        };
+    </script>
+</body>
+</html>

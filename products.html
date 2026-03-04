@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Master - CRM Tracker</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar" id="sidebar">
+            <div class="logo">
+                <i class="fas fa-chart-line"></i>
+                <h2>CRM Tracker</h2>
+            </div>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item"><i class="fas fa-home"></i> Dashboard</a>
+                <a href="pipeline.html" class="nav-item"><i class="fas fa-stream"></i> Pipeline</a>
+                <a href="leads.html" class="nav-item"><i class="fas fa-users"></i> Leads</a>
+                <a href="customers.html" class="nav-item"><i class="fas fa-user-tie"></i> Customers</a>
+                <a href="products.html" class="nav-item active"><i class="fas fa-box"></i> Products</a>
+                <a href="rfq-management.html" class="nav-item"><i class="fas fa-file-invoice"></i> RFQ/Quotations</a>
+                <a href="orders.html" class="nav-item"><i class="fas fa-shopping-cart"></i> Orders</a>
+                <a href="payments.html" class="nav-item"><i class="fas fa-credit-card"></i> Payments</a>
+                <a href="calendar.html" class="nav-item"><i class="fas fa-calendar"></i> Calendar</a>
+                <a href="automation.html" class="nav-item"><i class="fas fa-robot"></i> Automation</a>
+                <a href="reports.html" class="nav-item"><i class="fas fa-chart-bar"></i> Reports</a>
+            </nav>
+            <div class="user-profile">
+                <i class="fas fa-user-circle" style="font-size: 40px; color: var(--primary);"></i>
+                <div class="user-info">
+                    <span class="user-name" id="userName">User</span>
+                    <span class="user-role" id="userRole">Role</span>
+                </div>
+                <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i></button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <button class="menu-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+                <h1><i class="fas fa-box"></i> Product Master</h1>
+                <div class="header-actions">
+                    <button class="btn-secondary" onclick="exportProducts()">
+                        <i class="fas fa-file-excel"></i> Export
+                    </button>
+                    <button class="btn-secondary" onclick="openImportModal()">
+                        <i class="fas fa-file-import"></i> Import Excel
+                    </button>
+                    <button class="btn-primary" onclick="openProductModal()">
+                        <i class="fas fa-plus"></i> Add Product
+                    </button>
+                </div>
+            </header>
+
+            <div class="content">
+                <!-- Product Statistics -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon blue">
+                            <i class="fas fa-box"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalProducts">0</h3>
+                            <p>Total Products</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon green">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="activeProducts">0</h3>
+                            <p>Active Products</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon orange">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="lowStockProducts">0</h3>
+                            <p>Low Stock</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon purple">
+                            <i class="fas fa-tags"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalCategories">0</h3>
+                            <p>Categories</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filters -->
+                <div class="filters-bar">
+                    <input type="text" id="searchProduct" placeholder="Search products..." class="search-input">
+                    <select id="categoryFilter" class="filter-select" onchange="filterProducts()">
+                        <option value="">All Categories</option>
+                    </select>
+                    <select id="statusFilter" class="filter-select" onchange="filterProducts()">
+                        <option value="">All Status</option>
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                    </select>
+                    <select id="stockFilter" class="filter-select" onchange="filterProducts()">
+                        <option value="">All Stock Levels</option>
+                        <option value="instock">In Stock</option>
+                        <option value="lowstock">Low Stock</option>
+                        <option value="outofstock">Out of Stock</option>
+                    </select>
+                </div>
+
+                <!-- Products Table -->
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Product Code</th>
+                                <th>Product Name</th>
+                                <th>Category</th>
+                                <th>Unit Price</th>
+                                <th>Stock</th>
+                                <th>Min Stock</th>
+                                <th>Unit</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productsTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Product Modal -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle"><i class="fas fa-box"></i> Add Product</h2>
+                <button class="close-btn" onclick="closeProductModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="productForm">
+                    <input type="hidden" id="productId">
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Product Code <span style="color: red;">*</span></label>
+                            <input type="text" id="productCode" required placeholder="PRD-0001">
+                        </div>
+                        <div class="form-group">
+                            <label>Status</label>
+                            <select id="productStatus">
+                                <option value="Active">Active</option>
+                                <option value="Inactive">Inactive</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Product Name <span style="color: red;">*</span></label>
+                        <input type="text" id="productName" required placeholder="Enter product name">
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Category <span style="color: red;">*</span></label>
+                            <input type="text" id="productCategory" required placeholder="e.g., Electronics" list="categoryList">
+                            <datalist id="categoryList"></datalist>
+                        </div>
+                        <div class="form-group">
+                            <label>Unit</label>
+                            <input type="text" id="productUnit" placeholder="pcs" value="pcs">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Unit Price <span style="color: red;">*</span></label>
+                            <input type="number" id="productPrice" required step="0.01" min="0" placeholder="0.00">
+                        </div>
+                        <div class="form-group">
+                            <label>Stock Quantity <span style="color: red;">*</span></label>
+                            <input type="number" id="productStock" required min="0" placeholder="0">
+                        </div>
+                        <div class="form-group">
+                            <label>Min Stock Level</label>
+                            <input type="number" id="productMinStock" min="0" placeholder="10" value="10">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea id="productDescription" rows="3" placeholder="Product description..."></textarea>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" onclick="closeProductModal()">Cancel</button>
+                        <button type="submit" class="btn-primary">Save Product</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Import Modal -->
+    <div class="modal" id="importModal">
+        <div class="modal-content" style="max-width: 800px;">
+            <div class="modal-header">
+                <h2><i class="fas fa-file-import"></i> Import Products from Excel</h2>
+                <button class="close-btn" onclick="closeImportModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div style="margin-bottom: 20px;">
+                    <button class="btn-secondary" onclick="downloadTemplate()">
+                        <i class="fas fa-download"></i> Download Template
+                    </button>
+                    <p style="margin-top: 10px; color: var(--text-secondary); font-size: 14px;">
+                        Download the Excel template, fill in your products, and upload it here.
+                    </p>
+                </div>
+                
+                <div class="form-group">
+                    <label>Select Excel File</label>
+                    <input type="file" id="excelFile" accept=".xlsx,.xls" onchange="previewExcel()">
+                </div>
+                
+                <div id="previewSection" style="display: none; margin-top: 20px;">
+                    <h3>Preview (First 5 rows)</h3>
+                    <div style="overflow-x: auto; max-height: 300px;">
+                        <table class="data-table" id="previewTable"></table>
+                    </div>
+                    <div style="margin-top: 20px;">
+                        <button class="btn-primary" onclick="importProducts()">
+                            <i class="fas fa-upload"></i> Import Products
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="js/notifications.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/products.js?v=1.0"></script>
+</body>
+</html>

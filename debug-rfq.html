@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug RFQ Issue</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #4CAF50;
+            padding-bottom: 10px;
+        }
+        .button {
+            background: #4CAF50;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+        }
+        .button:hover {
+            background: #45a049;
+        }
+        .button.danger {
+            background: #f44336;
+        }
+        .button.info {
+            background: #2196F3;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-left: 4px solid #4CAF50;
+            border-radius: 4px;
+        }
+        .error {
+            border-left-color: #f44336;
+            background: #ffebee;
+        }
+        pre {
+            background: #263238;
+            color: #aed581;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .step {
+            margin: 20px 0;
+            padding: 20px;
+            background: #e3f2fd;
+            border-radius: 8px;
+            border-left: 4px solid #2196F3;
+        }
+        .step h2 {
+            margin-top: 0;
+            color: #1976d2;
+        }
+        .status {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        .status.success {
+            background: #4CAF50;
+            color: white;
+        }
+        .status.error {
+            background: #f44336;
+            color: white;
+        }
+        .status.warning {
+            background: #ff9800;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 RFQ Debug Tool</h1>
+        
+        <div class="step">
+            <h2>Step 1: Check Browser Cache</h2>
+            <p>First, let's clear the browser cache to ensure you're using the latest code.</p>
+            <button class="button info" onclick="clearCache()">Clear Cache & Reload</button>
+            <p style="color: #666; font-size: 14px; margin-top: 10px;">
+                Or press: <strong>Ctrl + Shift + Delete</strong> (Windows) or <strong>Cmd + Shift + Delete</strong> (Mac)
+            </p>
+        </div>
+        
+        <div class="step">
+            <h2>Step 2: Check localStorage</h2>
+            <button class="button info" onclick="checkLocalStorage()">Check RFQs in Storage</button>
+            <div id="storageResult"></div>
+        </div>
+        
+        <div class="step">
+            <h2>Step 3: Create Test RFQ</h2>
+            <button class="button" onclick="createTestRFQ()">Create Test RFQ</button>
+            <div id="createResult"></div>
+        </div>
+        
+        <div class="step">
+            <h2>Step 4: Verify RFQ Format</h2>
+            <button class="button info" onclick="verifyFormat()">Verify Format</button>
+            <div id="formatResult"></div>
+        </div>
+        
+        <div class="step">
+            <h2>Step 5: Clear All RFQs</h2>
+            <button class="button danger" onclick="clearAllRFQs()">Clear All RFQs</button>
+            <p style="color: #666; font-size: 14px;">⚠️ This will delete all RFQs from storage</p>
+        </div>
+        
+        <div class="step">
+            <h2>Step 6: Go to Pages</h2>
+            <button class="button" onclick="window.location.href='email-automation.html'">
+                📧 AI Email Automation
+            </button>
+            <button class="button" onclick="window.location.href='rfq-management.html'">
+                📋 RFQ Management
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function clearCache() {
+            if (confirm('This will reload the page. Continue?')) {
+                // Clear cache and reload
+                window.location.reload(true);
+            }
+        }
+        
+        function checkLocalStorage() {
+            const result = document.getElementById('storageResult');
+            const rfqs = JSON.parse(localStorage.getItem('rfqs') || '[]');
+            
+            if (rfqs.length === 0) {
+                result.innerHTML = `
+                    <div class="result error">
+                        <strong>❌ No RFQs Found</strong>
+                        <p>localStorage is empty or has no RFQs</p>
+                    </div>
+                `;
+            } else {
+                result.innerHTML = `
+                    <div class="result">
+                        <strong>✅ Found ${rfqs.length} RFQ(s)</strong>
+                        <pre>${JSON.stringify(rfqs, null, 2)}</pre>
+                    </div>
+                `;
+            }
+        }
+        
+        function createTestRFQ() {
+            const result = document.getElementById('createResult');
+            
+            // Create test RFQ in correct format
+            const rfqNumber = `RFQ-${new Date().getFullYear()}-${String(Date.now()).slice(-3)}`;
+            const testRFQ = {
+                id: Date.now(),
+                rfqNumber: rfqNumber,
+                customer: 'Test Company Inc',
+                customerId: Date.now(),
+                contactPerson: 'John Doe',
+                email: 'john@testcompany.com',
+                phone: '+1-555-0123',
+                requestDate: new Date().toISOString().split('T')[0],
+                requiredByDate: '2024-03-31',
+                description: 'Test RFQ for debugging',
+                status: 'Draft',
+                priority: 'High',
+                items: [
+                    {
+                        id: 1,
+                        description: 'Test Item',
+                        quantity: 1,
+                        unitPrice: 50000,
+                        total: 50000
+                    }
+                ],
+                subtotal: 50000,
+                taxRate: 0,
+                taxAmount: 0,
+                totalAmount: 50000,
+                notes: 'Test RFQ created from debug tool',
+                created: new Date().toISOString(),
+                source: 'Debug Tool'
+            };
+            
+            // Save to localStorage
+            const rfqs = JSON.parse(localStorage.getItem('rfqs') || '[]');
+            rfqs.push(testRFQ);
+            localStorage.setItem('rfqs', JSON.stringify(rfqs));
+            
+            result.innerHTML = `
+                <div class="result">
+                    <strong>✅ Test RFQ Created!</strong>
+                    <p>RFQ Number: <strong>${rfqNumber}</strong></p>
+                    <p>Total RFQs in storage: <strong>${rfqs.length}</strong></p>
+                    <pre>${JSON.stringify(testRFQ, null, 2)}</pre>
+                    <button class="button" onclick="window.location.href='rfq-management.html'" style="margin-top: 15px;">
+                        View in RFQ Management
+                    </button>
+                </div>
+            `;
+        }
+        
+        function verifyFormat() {
+            const result = document.getElementById('formatResult');
+            const rfqs = JSON.parse(localStorage.getItem('rfqs') || '[]');
+            
+            if (rfqs.length === 0) {
+                result.innerHTML = `
+                    <div class="result error">
+                        <strong>❌ No RFQs to Verify</strong>
+                        <p>Create a test RFQ first</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            const lastRFQ = rfqs[rfqs.length - 1];
+            const requiredFields = [
+                'id', 'rfqNumber', 'customer', 'customerId', 'requestDate',
+                'requiredByDate', 'description', 'status', 'items',
+                'subtotal', 'totalAmount'
+            ];
+            
+            const missingFields = requiredFields.filter(field => !lastRFQ.hasOwnProperty(field));
+            const hasItems = Array.isArray(lastRFQ.items) && lastRFQ.items.length > 0;
+            const hasValidStatus = ['Draft', 'Submitted', 'Quoted', 'Approved', 'Ordered'].includes(lastRFQ.status);
+            
+            let html = '<div class="result">';
+            
+            if (missingFields.length === 0 && hasItems && hasValidStatus) {
+                html += `
+                    <strong>✅ Format is CORRECT!</strong>
+                    <p>All required fields present</p>
+                    <ul style="margin: 10px 0; padding-left: 20px;">
+                        <li>RFQ Number: ${lastRFQ.rfqNumber}</li>
+                        <li>Customer: ${lastRFQ.customer}</li>
+                        <li>Status: ${lastRFQ.status}</li>
+                        <li>Items: ${lastRFQ.items.length} item(s)</li>
+                        <li>Total Amount: $${lastRFQ.totalAmount.toLocaleString()}</li>
+                    </ul>
+                `;
+            } else {
+                html = '<div class="result error">';
+                html += '<strong>❌ Format Issues Found</strong><ul style="margin: 10px 0; padding-left: 20px;">';
+                if (missingFields.length > 0) {
+                    html += `<li>Missing fields: ${missingFields.join(', ')}</li>`;
+                }
+                if (!hasItems) {
+                    html += '<li>Items array is missing or empty</li>';
+                }
+                if (!hasValidStatus) {
+                    html += `<li>Invalid status: "${lastRFQ.status}" (should be Draft, Submitted, Quoted, Approved, or Ordered)</li>`;
+                }
+                html += '</ul>';
+            }
+            
+            html += '</div>';
+            result.innerHTML = html;
+        }
+        
+        function clearAllRFQs() {
+            if (confirm('Are you sure you want to delete ALL RFQs? This cannot be undone.')) {
+                localStorage.removeItem('rfqs');
+                alert('✅ All RFQs cleared!');
+                checkLocalStorage();
+            }
+        }
+        
+        // Auto-check on load
+        window.addEventListener('DOMContentLoaded', () => {
+            checkLocalStorage();
+        });
+    </script>
+</body>
+</html>

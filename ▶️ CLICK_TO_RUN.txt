@@ -1,0 +1,82 @@
+
+╔════════════════════════════════════════════════════════════════╗
+║                                                                ║
+║              🚀 CRM TRACKER - READY TO RUN! 🚀                ║
+║                                                                ║
+╚════════════════════════════════════════════════════════════════╝
+
+
+📂 TO START THE APPLICATION:
+═══════════════════════════════════════════════════════════════
+
+    👉 Double-click: run.bat
+    
+    ✅ Browser opens automatically
+    ✅ Server starts on port 8000
+    ✅ Ready to use in 3 seconds!
+
+
+🔐 LOGIN CREDENTIALS:
+═══════════════════════════════════════════════════════════════
+
+    Admin:    admin@crm.com    / admin123
+    Manager:  manager@crm.com  / manager123  
+    Sales:    sales@crm.com    / sales123
+
+
+📱 WHAT'S INCLUDED:
+═══════════════════════════════════════════════════════════════
+
+    ✅ Dashboard with real-time stats
+    ✅ Lead Management (with VIEW button!)
+    ✅ Customer Profiles
+    ✅ Task Management (Kanban board)
+    ✅ Sales Pipeline
+    ✅ Calendar (FIXED - proper layout!)
+    ✅ Reports (Power BI integration!)
+    ✅ Settings & User Management
+
+
+🎯 QUICK TEST:
+═══════════════════════════════════════════════════════════════
+
+    1. Run: run.bat
+    2. Login as Admin
+    3. Go to Leads
+    4. Click eye icon (👁️) to view details
+    5. Check Calendar for proper layout
+    6. Configure Power BI in Reports
+
+
+📚 HELP FILES:
+═══════════════════════════════════════════════════════════════
+
+    📄 QUICK_START.md      - Fast start guide
+    📄 HOW_TO_RUN.txt      - Detailed instructions
+    📄 RUN_INSTRUCTIONS.md - Complete manual
+    📄 UPDATES.md          - Latest changes
+    📄 README.md           - Full documentation
+
+
+🛠️ MANUAL START (if needed):
+═══════════════════════════════════════════════════════════════
+
+    Command Prompt:
+    > python -m http.server 8000
+    
+    Then open: http://localhost:8000/login.html
+
+
+💡 TIPS:
+═══════════════════════════════════════════════════════════════
+
+    • Data saves in browser (localStorage)
+    • Refresh page (F5) to see updates
+    • Press Ctrl+C to stop server
+    • Check console (F12) for errors
+
+
+═══════════════════════════════════════════════════════════════
+                    READY TO GO! 🎉
+═══════════════════════════════════════════════════════════════
+

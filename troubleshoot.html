@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRM Tracker - Troubleshoot</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8fafc;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 { color: #1e293b; margin-bottom: 10px; }
+        .subtitle { color: #64748b; margin-bottom: 30px; }
+        .test-section {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .test-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: white;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+        .status {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+        .status.loading { background: #fbbf24; color: white; }
+        .status.success { background: #10b981; color: white; }
+        .status.error { background: #ef4444; color: white; }
+        .test-name { flex: 1; font-weight: 600; }
+        .test-result { color: #64748b; font-size: 14px; }
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: #4f46e5;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            margin: 10px 10px 10px 0;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .btn:hover { background: #4338ca; }
+        .btn-secondary { background: #64748b; }
+        .btn-secondary:hover { background: #475569; }
+        .error-log {
+            background: #1e293b;
+            color: #10b981;
+            padding: 15px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 20px;
+        }
+        .solution {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 20px;
+        }
+        .solution h3 { color: #92400e; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 CRM Tracker Troubleshoot</h1>
+        <p class="subtitle">Checking your system for issues...</p>
+
+        <div class="test-section">
+            <h3>System Checks</h3>
+            
+            <div class="test-item">
+                <div class="status loading" id="status1">⏳</div>
+                <div class="test-name">Server Connection</div>
+                <div class="test-result" id="result1">Testing...</div>
+            </div>
+
+            <div class="test-item">
+                <div class="status loading" id="status2">⏳</div>
+                <div class="test-name">JavaScript Enabled</div>
+                <div class="test-result" id="result2">Testing...</div>
+            </div>
+
+            <div class="test-item">
+                <div class="status loading" id="status3">⏳</div>
+                <div class="test-name">LocalStorage Available</div>
+                <div class="test-result" id="result3">Testing...</div>
+            </div>
+
+            <div class="test-item">
+                <div class="status loading" id="status4">⏳</div>
+                <div class="test-name">CSS Files Loading</div>
+                <div class="test-result" id="result4">Testing...</div>
+            </div>
+
+            <div class="test-item">
+                <div class="status loading" id="status5">⏳</div>
+                <div class="test-name">JavaScript Files Loading</div>
+                <div class="test-result" id="result5">Testing...</div>
+            </div>
+        </div>
+
+        <div id="errorSection" style="display:none;">
+            <h3>Error Details:</h3>
+            <div class="error-log" id="errorLog"></div>
+        </div>
+
+        <div id="solutionSection" style="display:none;">
+            <div class="solution">
+                <h3>💡 Suggested Solutions:</h3>
+                <div id="solutions"></div>
+            </div>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <button class="btn" onclick="runTests()">🔄 Run Tests Again</button>
+            <a href="login.html" class="btn">🚀 Try Login Page</a>
+            <a href="START_HERE.html" class="btn btn-secondary">🏠 Back to Start</a>
+        </div>
+
+        <div style="margin-top: 30px; padding: 20px; background: #f8fafc; border-radius: 8px;">
+            <h3>📋 Quick Fixes:</h3>
+            <ul style="margin-left: 20px; margin-top: 10px; line-height: 1.8;">
+                <li>Refresh page: Press <strong>F5</strong></li>
+                <li>Clear cache: Press <strong>Ctrl + Shift + R</strong></li>
+                <li>Check server is running: Look for command window</li>
+                <li>Try different browser (Chrome, Edge, Firefox)</li>
+                <li>Disable browser extensions temporarily</li>
+                <li>Check console: Press <strong>F12</strong> → Console tab</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        let errors = [];
+        let solutions = [];
+
+        function updateTest(num, success, message) {
+            const status = document.getElementById('status' + num);
+            const result = document.getElementById('result' + num);
+            
+            if (success) {
+                status.className = 'status success';
+                status.textContent = '✓';
+                result.textContent = message;
+            } else {
+                status.className = 'status error';
+                status.textContent = '✗';
+                result.textContent = message;
+                errors.push(`Test ${num}: ${message}`);
+            }
+        }
+
+        function runTests() {
+            errors = [];
+            solutions = [];
+            document.getElementById('errorSection').style.display = 'none';
+            document.getElementById('solutionSection').style.display = 'none';
+
+            // Test 1: Server Connection
+            fetch('login.html')
+                .then(response => {
+                    if (response.ok) {
+                        updateTest(1, true, 'Server is running on port 8000');
+                    } else {
+                        updateTest(1, false, 'Server responded with error');
+                        solutions.push('Restart server: Double-click run.bat');
+                    }
+                })
+                .catch(error => {
+                    updateTest(1, false, 'Cannot connect to server');
+                    solutions.push('Start server: Run run.bat or use: python -m http.server 8000');
+                });
+
+            // Test 2: JavaScript
+            setTimeout(() => {
+                updateTest(2, true, 'JavaScript is working');
+            }, 100);
+
+            // Test 3: LocalStorage
+            try {
+                localStorage.setItem('test', 'test');
+                localStorage.removeItem('test');
+                updateTest(3, true, 'LocalStorage is available');
+            } catch (e) {
+                updateTest(3, false, 'LocalStorage blocked or unavailable');
+                solutions.push('Enable cookies and site data in browser settings');
+            }
+
+            // Test 4: CSS Files
+            fetch('css/style.css')
+                .then(response => {
+                    if (response.ok) {
+                        updateTest(4, true, 'CSS files loading correctly');
+                    } else {
+                        updateTest(4, false, 'CSS file not found');
+                        solutions.push('Check that css/style.css exists in the folder');
+                    }
+                })
+                .catch(error => {
+                    updateTest(4, false, 'Cannot load CSS files');
+                    solutions.push('Verify file structure is intact');
+                });
+
+            // Test 5: JavaScript Files
+            fetch('js/auth.js')
+                .then(response => {
+                    if (response.ok) {
+                        updateTest(5, true, 'JavaScript files loading correctly');
+                    } else {
+                        updateTest(5, false, 'JavaScript file not found');
+                        solutions.push('Check that js/ folder contains all files');
+                    }
+                })
+                .catch(error => {
+                    updateTest(5, false, 'Cannot load JavaScript files');
+                    solutions.push('Verify file structure is intact');
+                });
+
+            // Show errors and solutions after tests
+            setTimeout(() => {
+                if (errors.length > 0) {
+                    document.getElementById('errorSection').style.display = 'block';
+                    document.getElementById('errorLog').textContent = errors.join('\n');
+                }
+                if (solutions.length > 0) {
+                    document.getElementById('solutionSection').style.display = 'block';
+                    document.getElementById('solutions').innerHTML = solutions.map(s => `<p>• ${s}</p>`).join('');
+                }
+            }, 1000);
+        }
+
+        // Run tests on load
+        window.addEventListener('load', runTests);
+
+        // Capture console errors
+        window.addEventListener('error', function(e) {
+            errors.push(`JavaScript Error: ${e.message} at ${e.filename}:${e.lineno}`);
+            document.getElementById('errorSection').style.display = 'block';
+            document.getElementById('errorLog').textContent = errors.join('\n');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deals - CRM Tracker</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar" id="sidebar">
+            <div class="logo">
+                <i class="fas fa-chart-line"></i>
+                <h2>CRM Tracker</h2>
+            </div>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item"><i class="fas fa-home"></i> Dashboard</a>
+                <a href="leads.html" class="nav-item"><i class="fas fa-users"></i> Leads</a>
+                <a href="customers.html" class="nav-item"><i class="fas fa-user-tie"></i> Customers</a>
+                <a href="tasks.html" class="nav-item"><i class="fas fa-tasks"></i> Tasks</a>
+                <a href="deals.html" class="nav-item active"><i class="fas fa-handshake"></i> Deals</a>
+                <a href="calendar.html" class="nav-item"><i class="fas fa-calendar"></i> Calendar</a>
+                <a href="reports.html" class="nav-item"><i class="fas fa-chart-bar"></i> Reports</a>
+                <a href="settings.html" class="nav-item"><i class="fas fa-cog"></i> Settings</a>
+            </nav>
+            <div class="user-profile">
+                <img src="https://via.placeholder.com/40" alt="User">
+                <div class="user-info">
+                    <span class="user-name" id="userName">Admin User</span>
+                    <span class="user-role" id="userRole">Administrator</span>
+                </div>
+                <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i></button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <button class="menu-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+                <h1>Sales Pipeline</h1>
+                <div class="header-actions">
+                    <button class="btn-secondary" onclick="exportDealsToExcel()">
+                        <i class="fas fa-file-excel"></i> Export to Excel
+                    </button>
+                    <button class="btn-primary" onclick="openDealModal()">
+                        <i class="fas fa-plus"></i> Create Deal
+                    </button>
+                </div>
+            </header>
+
+            <div class="content">
+                <div class="pipeline-stats">
+                    <div class="pipeline-stat">
+                        <h4>Total Pipeline Value</h4>
+                        <h2 id="totalPipeline">$0</h2>
+                    </div>
+                    <div class="pipeline-stat">
+                        <h4>Deals Won</h4>
+                        <h2 id="dealsWon">0</h2>
+                    </div>
+                    <div class="pipeline-stat">
+                        <h4>Win Rate</h4>
+                        <h2 id="winRate">0%</h2>
+                    </div>
+                </div>
+
+                <div class="pipeline-board">
+                    <div class="pipeline-column">
+                        <h3>Negotiation</h3>
+                        <div id="negotiationDeals" class="deal-list"></div>
+                    </div>
+                    <div class="pipeline-column">
+                        <h3>Proposal</h3>
+                        <div id="proposalDeals" class="deal-list"></div>
+                    </div>
+                    <div class="pipeline-column">
+                        <h3>Closed Won</h3>
+                        <div id="closedWonDeals" class="deal-list"></div>
+                    </div>
+                    <div class="pipeline-column">
+                        <h3>Closed Lost</h3>
+                        <div id="closedLostDeals" class="deal-list"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Deal Modal -->
+    <div id="dealModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Create Deal</h2>
+                <button class="close-btn" onclick="closeDealModal()">&times;</button>
+            </div>
+            <form id="dealForm">
+                <input type="hidden" id="dealId">
+                <div class="form-group">
+                    <label>Deal Name *</label>
+                    <input type="text" id="dealName" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Customer *</label>
+                        <select id="dealCustomer" required>
+                            <option value="">Select Customer</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Deal Amount *</label>
+                        <input type="number" id="dealAmount" required min="0" step="0.01">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Stage *</label>
+                        <select id="dealStage" required>
+                            <option value="Negotiation">Negotiation</option>
+                            <option value="Proposal">Proposal</option>
+                            <option value="Closed Won">Closed Won</option>
+                            <option value="Closed Lost">Closed Lost</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Expected Close Date</label>
+                        <input type="date" id="dealCloseDate">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Notes</label>
+                    <textarea id="dealNotes" rows="3"></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeDealModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Deal</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="js/notifications.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/excel-export.js"></script>
+    <script src="js/deals.js"></script>
+</body>
+</html>

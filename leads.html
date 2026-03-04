@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leads - CRM Tracker</title>
+    <link rel="stylesheet" href="css/style.css?v=5.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar" id="sidebar">
+            <div class="logo">
+                <i class="fas fa-chart-line"></i>
+                <h2>CRM Tracker</h2>
+            </div>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item"><i class="fas fa-home"></i> Dashboard</a>
+                <a href="pipeline.html" class="nav-item"><i class="fas fa-stream"></i> Pipeline</a>
+                <a href="leads.html" class="nav-item active"><i class="fas fa-users"></i> Leads</a>
+                <a href="contacts.html" class="nav-item"><i class="fas fa-address-book"></i> Contacts</a>
+                <a href="customers.html" class="nav-item"><i class="fas fa-user-tie"></i> Customers</a>
+                <a href="rfq-management.html" class="nav-item"><i class="fas fa-file-invoice"></i> RFQ Management</a>
+                <a href="payments.html" class="nav-item"><i class="fas fa-credit-card"></i> Payments</a>
+                <a href="tasks.html" class="nav-item"><i class="fas fa-tasks"></i> Tasks</a>
+                <a href="deals.html" class="nav-item"><i class="fas fa-handshake"></i> Deals</a>
+                <a href="calendar.html" class="nav-item"><i class="fas fa-calendar"></i> Calendar</a>
+                <a href="automation.html" class="nav-item"><i class="fas fa-robot"></i> Automation</a>
+                <a href="email-automation.html" class="nav-item"><i class="fas fa-envelope-open-text"></i> AI Email</a>
+                <a href="reports.html" class="nav-item"><i class="fas fa-chart-bar"></i> Reports</a>
+                <a href="settings.html" class="nav-item"><i class="fas fa-cog"></i> Settings</a>
+            </nav>
+            <div class="user-profile">
+                <img src="https://via.placeholder.com/40" alt="User">
+                <div class="user-info">
+                    <span class="user-name" id="userName">Admin User</span>
+                    <span class="user-role" id="userRole">Administrator</span>
+                </div>
+                <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i></button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <button class="menu-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+                <h1>Lead Management</h1>
+                <div class="header-actions">
+                    <button class="btn-secondary" onclick="downloadExcelTemplate()">
+                        <i class="fas fa-download"></i> Download Template
+                    </button>
+                    <button class="btn-secondary" onclick="document.getElementById('importExcelInput').click()">
+                        <i class="fas fa-file-import"></i> Import Excel
+                    </button>
+                    <input type="file" id="importExcelInput" accept=".xlsx,.xls" style="display: none;" onchange="importExcelFile(event)">
+                    <button class="btn-secondary" onclick="exportLeadsToExcel()">
+                        <i class="fas fa-file-excel"></i> Export to Excel
+                    </button>
+                    <button class="btn-primary" onclick="openLeadModal()">
+                        <i class="fas fa-plus"></i> Add Lead
+                    </button>
+                </div>
+            </header>
+
+            <div class="content">
+                <div class="filters-bar">
+                    <input type="text" id="searchLead" placeholder="Search leads..." class="search-input">
+                    <select id="statusFilter" class="filter-select">
+                        <option value="">All Status</option>
+                        <option value="New">New</option>
+                        <option value="Contacted">Contacted</option>
+                        <option value="Follow-up">Follow-up</option>
+                        <option value="Converted">Converted</option>
+                        <option value="Lost">Lost</option>
+                    </select>
+                    <select id="temperatureFilter" class="filter-select">
+                        <option value="">All Lead Temperature</option>
+                        <option value="Hot">🔥 Hot</option>
+                        <option value="Warm">☀️ Warm</option>
+                        <option value="Cold">❄️ Cold</option>
+                    </select>
+                    <select id="sourceFilter" class="filter-select">
+                        <option value="">All Sources</option>
+                        <option value="Website">Website</option>
+                        <option value="Referral">Referral</option>
+                        <option value="Social Media">Social Media</option>
+                        <option value="Email">Email</option>
+                    </select>
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Lead ID</th>
+                                <th>Company Name</th>
+                                <th>Contact Name</th>
+                                <th>Email</th>
+                                <th>Mobile</th>
+                                <th>Status</th>
+                                <th>BDE</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leadsTableBody"></tbody>
+                    </table>
+                </div>
+                
+                <!-- Pagination -->
+                <div class="pagination-container">
+                    <div class="pagination-info">
+                        Showing <span id="showingStart">1</span>-<span id="showingEnd">10</span> of <span id="totalLeads">0</span> leads
+                    </div>
+                    <div class="pagination-controls" id="paginationControls"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- View Lead Modal -->
+    <div id="viewLeadModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2>Complete Lead Details</h2>
+                <button class="close-btn" onclick="closeViewLeadModal()">&times;</button>
+            </div>
+            <div class="lead-details-container">
+                <!-- Company Information -->
+                <div class="detail-section">
+                    <h3><i class="fas fa-building"></i> Company Information</h3>
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <label>Lead ID:</label>
+                            <span id="viewLeadId"></span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Company Name:</label>
+                            <span id="viewCompanyName"></span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Website:</label>
+                            <span id="viewWebsite"></span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Industry:</label>
+                            <span id="viewIndustry"></span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Location:</label>
+                            <span id="viewLocation"></span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Country:</label>
+                            <span id="viewCountry"></span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Revenue:</label>
+                            <span id="viewRevenue"></span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Employee Count:</label>
+                            <span id="viewEmployeeCount"></span>
+                        </div>
+                        <div class="detail-item">
+                            <label>ERP System:</label>
+                            <span id="viewErp"></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact Information -->
+                <div class="detail-section">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h3 style="margin: 0;"><i class="fas fa-user"></i> Primary Contact Information</h3>
+                        <button class="btn-secondary" onclick="viewAllContactsForLead()" style="padding: 8px 16px; font-size: 13px;">
+                            <i class="fas fa-address-book"></i> View All Contacts
+                        </button>
+                    </div>
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <label>Contact Name:</label>
+                            <span id="viewContactName"></span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Designation:</label>
+                            <span id="viewDesignation"></span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Email:</label>
+                            <span id="viewEmail"></span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Mobile Number:</label>
+                            <span id="viewMobileNo"></span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Direct Validation:</label>
+                            <span id="viewDirectValidation"></span>
+                        </div>
+                        <div class="detail-item">
+                            <label>LinkedIn:</label>
+                            <span id="viewLinkedin"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lead Management -->
+                <div class="detail-section">
+                    <h3><i class="fas fa-tasks"></i> Lead Management</h3>
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <label>Lead Source:</label>
+                            <span id="viewLeadSource"></span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Lead Status:</label>
+                            <span id="viewLeadStatus"></span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Lead Temperature:</label>
+                            <span id="viewTemperature"></span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Assigned BDE:</label>
+                            <span id="viewBde"></span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Data Status:</label>
+                            <span id="viewDataStatus"></span>
+                        </div>
+                        <div class="detail-item">
+                            <label>DB Date:</label>
+                            <span id="viewDbDate"></span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Full Record Flag:</label>
+                            <span id="viewFullRecordFlag"></span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Lead Created Date:</label>
+                            <span id="viewLeadCreated"></span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Ageing Bucket:</label>
+                            <span id="viewAgeingBucket"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Outreach Information -->
+                <div class="detail-section">
+                    <h3><i class="fas fa-paper-plane"></i> Outreach Information</h3>
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <label>First Outreach Date:</label>
+                            <span id="viewFirstOutreachDate"></span>
+                        </div>
+                        <div class="detail-item">
+                            <label>First Outreach Method:</label>
+                            <span id="viewFirstOutreachMethod"></span>
+                        </div>
+                        <div class="detail-item">
+                            <label>First Outreach Subject:</label>
+                            <span id="viewFirstOutreachSubject"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Follow-up Information -->
+                <div class="detail-section">
+                    <h3><i class="fas fa-calendar-check"></i> Follow-up Information</h3>
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <label>Total Follow-ups:</label>
+                            <span id="viewTotalFollowUps"></span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Last Action:</label>
+                            <span id="viewLastAction"></span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Days Since Last Action:</label>
+                            <span id="viewDaysSinceLastAction"></span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Next Due Date:</label>
+                            <span id="viewNextDueDate"></span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Follow-up Status:</label>
+                            <span id="viewFollowUpStatus"></span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Overdue Days:</label>
+                            <span id="viewOverdueDays"></span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Follow-up Priority:</label>
+                            <span id="viewFollowUpPriority"></span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Follow-up Volume (Monthly):</label>
+                            <span id="viewFollowUpVolume"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Comments & Remarks -->
+                <div class="detail-section">
+                    <h3><i class="fas fa-comment"></i> Comments & Remarks</h3>
+                    <div class="detail-item">
+                        <label>Prospect Comment:</label>
+                        <div class="notes-display" id="viewProspectComment"></div>
+                    </div>
+                    <div class="detail-item">
+                        <label>BDE Remark:</label>
+                        <div class="notes-display" id="viewBdeRemark"></div>
+                    </div>
+                </div>
+
+                <!-- Closing Information -->
+                <div class="detail-section">
+                    <h3><i class="fas fa-flag-checkered"></i> Closing Information</h3>
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <label>Closing Date:</label>
+                            <span id="viewClosingDate"></span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Final Status:</label>
+                            <span id="viewFinalStatus"></span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Closed Won:</label>
+                            <span id="viewClosedWon"></span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Closing Value:</label>
+                            <span id="viewClosingValue"></span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Target Achieved:</label>
+                            <span id="viewTargetAchieved"></span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Days to Close:</label>
+                            <span id="viewDaysToClose"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-secondary" onclick="closeViewLeadModal()">Close</button>
+                <button type="button" class="btn-primary" onclick="editLeadFromView()">
+                    <i class="fas fa-edit"></i> Edit Lead
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lead Modal -->
+    <div id="leadModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add New Lead</h2>
+                <button class="close-btn" onclick="closeLeadModal()">&times;</button>
+            </div>
+            <form id="leadForm">
+                <input type="hidden" id="leadId">
+                
+                <!-- Company Information -->
+                <div class="form-section">
+                    <h3><i class="fas fa-building"></i> Company Information</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Company Name *</label>
+                            <input type="text" id="companyName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Website</label>
+                            <input type="url" id="website" placeholder="https://example.com">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Industry</label>
+                            <input type="text" id="industry" placeholder="e.g., Technology, Healthcare">
+                        </div>
+                        <div class="form-group">
+                            <label>ERP System</label>
+                            <input type="text" id="erp" placeholder="e.g., SAP, Oracle">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Location</label>
+                            <input type="text" id="location" placeholder="City">
+                        </div>
+                        <div class="form-group">
+                            <label>Country</label>
+                            <input type="text" id="country" placeholder="Country">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Revenue (Annual)</label>
+                            <input type="text" id="revenue" placeholder="e.g., $1M - $10M">
+                        </div>
+                        <div class="form-group">
+                            <label>Employee Count</label>
+                            <input type="number" id="employeeCount" placeholder="e.g., 50">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Information -->
+                <div class="form-section">
+                    <h3><i class="fas fa-user"></i> Contact Information</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Contact Name *</label>
+                            <input type="text" id="contactName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Designation</label>
+                            <input type="text" id="designation" placeholder="e.g., CEO, Manager">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Email *</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Mobile Number *</label>
+                            <input type="tel" id="mobileNo" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Direct Validation</label>
+                            <select id="directValidation">
+                                <option value="">Select</option>
+                                <option value="Validated">Validated</option>
+                                <option value="Not Validated">Not Validated</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>LinkedIn Profile</label>
+                            <input type="url" id="linkedin" placeholder="https://linkedin.com/in/...">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lead Management -->
+                <div class="form-section">
+                    <h3><i class="fas fa-tasks"></i> Lead Management</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Lead Source *</label>
+                            <select id="leadSource" required>
+                                <option value="">Select Source</option>
+                                <option value="Website">Website</option>
+                                <option value="Referral">Referral</option>
+                                <option value="Social Media">Social Media</option>
+                                <option value="Email Campaign">Email Campaign</option>
+                                <option value="Cold Call">Cold Call</option>
+                                <option value="Trade Show">Trade Show</option>
+                                <option value="Partner">Partner</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Lead Status *</label>
+                            <select id="leadStatus" required>
+                                <option value="New">New</option>
+                                <option value="Contacted">Contacted</option>
+                                <option value="Qualified">Qualified</option>
+                                <option value="Proposal">Proposal</option>
+                                <option value="Negotiation">Negotiation</option>
+                                <option value="Closed Won">Closed Won</option>
+                                <option value="Closed Lost">Closed Lost</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Lead Temperature *</label>
+                            <select id="temperature" required>
+                                <option value="Cold">❄️ Cold</option>
+                                <option value="Warm">☀️ Warm</option>
+                                <option value="Hot">🔥 Hot</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Assign BDE *</label>
+                            <select id="bde" required>
+                                <option value="">Select BDE</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Data Status</label>
+                            <select id="dataStatus">
+                                <option value="Active">Active</option>
+                                <option value="Inactive">Inactive</option>
+                                <option value="On Hold">On Hold</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>DB Date</label>
+                            <input type="date" id="dbDate">
+                        </div>
+                        <div class="form-group">
+                            <label>Full Record Flag</label>
+                            <select id="fullRecordFlag">
+                                <option value="Yes">Yes</option>
+                                <option value="No">No</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Outreach Information -->
+                <div class="form-section">
+                    <h3><i class="fas fa-paper-plane"></i> Outreach Information</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>First Outreach Date</label>
+                            <input type="date" id="firstOutreachDate">
+                        </div>
+                        <div class="form-group">
+                            <label>First Outreach Method</label>
+                            <select id="firstOutreachMethod">
+                                <option value="">Select Method</option>
+                                <option value="Email">Email</option>
+                                <option value="Phone">Phone</option>
+                                <option value="LinkedIn">LinkedIn</option>
+                                <option value="Meeting">Meeting</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>First Outreach Subject</label>
+                        <input type="text" id="firstOutreachSubject">
+                    </div>
+                </div>
+
+                <!-- Follow-up Information -->
+                <div class="form-section">
+                    <h3><i class="fas fa-calendar-check"></i> Follow-up Information</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Next Due Date</label>
+                            <input type="date" id="nextDueDate">
+                        </div>
+                        <div class="form-group">
+                            <label>Follow-up Status</label>
+                            <select id="followUpStatus">
+                                <option value="Pending">Pending</option>
+                                <option value="Completed">Completed</option>
+                                <option value="Overdue">Overdue</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Follow-up Priority</label>
+                            <select id="followUpPriority">
+                                <option value="High">High</option>
+                                <option value="Medium">Medium</option>
+                                <option value="Low">Low</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Total Follow-ups</label>
+                            <input type="number" id="totalFollowUps" value="0">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Last Action</label>
+                        <input type="text" id="lastAction" placeholder="e.g., Sent proposal">
+                    </div>
+                </div>
+
+                <!-- Comments & Remarks -->
+                <div class="form-section">
+                    <h3><i class="fas fa-comment"></i> Comments & Remarks</h3>
+                    <div class="form-group">
+                        <label>Prospect Comment</label>
+                        <textarea id="prospectComment" rows="2"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>BDE Remark</label>
+                        <textarea id="bdeRemark" rows="2"></textarea>
+                    </div>
+                </div>
+
+                <!-- Closing Information -->
+                <div class="form-section">
+                    <h3><i class="fas fa-flag-checkered"></i> Closing Information</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Closing Date</label>
+                            <input type="date" id="closingDate">
+                        </div>
+                        <div class="form-group">
+                            <label>Closing Value</label>
+                            <input type="number" id="closingValue" placeholder="Deal value">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Target Achieved</label>
+                            <select id="targetAchieved">
+                                <option value="Yes">Yes</option>
+                                <option value="No">No</option>
+                                <option value="Partial">Partial</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Final Status</label>
+                            <select id="finalStatus">
+                                <option value="">Select Status</option>
+                                <option value="Won">Won</option>
+                                <option value="Lost">Lost</option>
+                                <option value="In Progress">In Progress</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeLeadModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Lead</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="js/notifications.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/excel-export.js"></script>
+    <script src="js/demo-data-generator.js"></script>
+    <script src="js/leads.js"></script>
+</body>
+</html>

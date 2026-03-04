@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRM Tracker - Start Here</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            max-width: 800px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 36px;
+        }
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 18px;
+        }
+        .status {
+            background: #f0f9ff;
+            border-left: 4px solid #0ea5e9;
+            padding: 15px;
+            margin-bottom: 30px;
+            border-radius: 4px;
+        }
+        .status.success {
+            background: #f0fdf4;
+            border-left-color: #10b981;
+        }
+        .status.error {
+            background: #fef2f2;
+            border-left-color: #ef4444;
+        }
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            margin: 10px 10px 10px 0;
+            transition: all 0.3s;
+        }
+        .btn:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        .btn-secondary {
+            background: #64748b;
+        }
+        .btn-secondary:hover {
+            background: #475569;
+        }
+        .credentials {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .credentials h3 {
+            margin-bottom: 15px;
+            color: #334155;
+        }
+        .cred-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+            background: white;
+            margin-bottom: 10px;
+            border-radius: 6px;
+        }
+        .cred-item strong {
+            color: #667eea;
+        }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 30px 0;
+        }
+        .feature {
+            padding: 15px;
+            background: #f8fafc;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .feature i {
+            font-size: 32px;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        .instructions {
+            background: #fffbeb;
+            border-left: 4px solid #f59e0b;
+            padding: 20px;
+            border-radius: 4px;
+            margin-top: 30px;
+        }
+        .instructions h3 {
+            color: #92400e;
+            margin-bottom: 15px;
+        }
+        .instructions ol {
+            margin-left: 20px;
+        }
+        .instructions li {
+            margin-bottom: 10px;
+            color: #78350f;
+        }
+        code {
+            background: #1e293b;
+            color: #10b981;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 CRM Tracker v2.0</h1>
+        <p class="subtitle">Complete Sales & CRM System with Automation</p>
+        
+        <div class="status" id="serverStatus">
+            <strong>⏳ Checking server status...</strong>
+        </div>
+
+        <div class="credentials">
+            <h3>🔐 Demo Login Credentials</h3>
+            <div class="cred-item">
+                <span><strong>Admin:</strong> admin@crm.com</span>
+                <span>Password: <code>admin123</code></span>
+            </div>
+            <div class="cred-item">
+                <span><strong>Manager:</strong> manager@crm.com</span>
+                <span>Password: <code>manager123</code></span>
+            </div>
+            <div class="cred-item">
+                <span><strong>Sales:</strong> sales@crm.com</span>
+                <span>Password: <code>sales123</code></span>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin: 30px 0;">
+            <a href="HANDS_ON_TUTORIAL.html" class="btn" style="background: #10b981;">
+                <i class="fas fa-graduation-cap"></i> Start Tutorial (NEW!)
+            </a>
+            <a href="login.html" class="btn" id="loginBtn">
+                <i class="fas fa-sign-in-alt"></i> Open CRM
+            </a>
+            <a href="ACTION_CHECKLIST.md" class="btn btn-secondary">
+                <i class="fas fa-tasks"></i> Action Checklist
+            </a>
+        </div>
+
+        <div class="features">
+            <div class="feature">
+                <i class="fas fa-robot"></i>
+                <div><strong>Automation ⭐</strong></div>
+                <small>Auto-assign & follow-ups</small>
+            </div>
+            <div class="feature">
+                <i class="fas fa-envelope"></i>
+                <div><strong>Email Templates ⭐</strong></div>
+                <small>Professional emails</small>
+            </div>
+            <div class="feature">
+                <i class="fas fa-vial"></i>
+                <div><strong>Testing Suite ⭐</strong></div>
+                <small>Verify features</small>
+            </div>
+            <div class="feature">
+                <i class="fas fa-chart-line"></i>
+                <div><strong>Dashboard</strong></div>
+                <small>Real-time analytics</small>
+            </div>
+            <div class="feature">
+                <i class="fas fa-users"></i>
+                <div><strong>Leads</strong></div>
+                <small>Manage prospects</small>
+            </div>
+            <div class="feature">
+                <i class="fas fa-stream"></i>
+                <div><strong>Pipeline</strong></div>
+                <small>Visual sales stages</small>
+            </div>
+            <div class="feature">
+                <i class="fas fa-tasks"></i>
+                <div><strong>Tasks</strong></div>
+                <small>Track activities</small>
+            </div>
+            <div class="feature">
+                <i class="fas fa-handshake"></i>
+                <div><strong>Deals</strong></div>
+                <small>Sales pipeline</small>
+            </div>
+            <div class="feature">
+                <i class="fas fa-calendar"></i>
+                <div><strong>Calendar</strong></div>
+                <small>Schedule events</small>
+            </div>
+            <div class="feature">
+                <i class="fas fa-chart-bar"></i>
+                <div><strong>Reports</strong></div>
+                <small>Power BI ready</small>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h3>🎯 Quick Start Guide (v2.0)</h3>
+            <ol>
+                <li><strong>✅ Server is running!</strong> You're ready to go!</li>
+                <li>Click <strong>"Start Tutorial"</strong> for hands-on walkthrough</li>
+                <li>Or click <strong>"Open CRM"</strong> to jump right in</li>
+                <li>Login with demo credentials above</li>
+                <li>Explore all features and enjoy!</li>
+            </ol>
+            
+            <div style="background: #f0f9ff; padding: 15px; border-radius: 8px; margin-top: 15px; border-left: 4px solid #0ea5e9;">
+                <strong>🎉 NEW FEATURES:</strong><br>
+                • <strong>BDE Performance Tracking</strong> - See total leads per BDE<br>
+                • <strong>Automation System</strong> - Auto-assign, email sequences, scoring<br>
+                • <strong>RFQ/Quotation/Order</strong> - Complete business workflow<br>
+                • <strong>Payment Integration</strong> - Financial tracking system<br>
+                • <strong>Email Templates</strong> - Professional, personalized emails<br>
+                • <strong>Testing Suite</strong> - Comprehensive feature testing
+            </div>
+            
+            <p style="margin-top: 15px;">
+                <strong>📚 Documentation:</strong><br>
+                • <a href="QUICK_START.md" style="color: #667eea;">QUICK_START.md</a> - 5-minute guide<br>
+                • <a href="HANDS_ON_TUTORIAL.html" style="color: #667eea;">HANDS_ON_TUTORIAL.html</a> - Interactive tutorial<br>
+                • <a href="BDE_TRACKING_GUIDE.md" style="color: #667eea;">BDE_TRACKING_GUIDE.md</a> - BDE performance docs<br>
+                • <a href="AUTOMATION_GUIDE.md" style="color: #667eea;">AUTOMATION_GUIDE.md</a> - Complete automation docs<br>
+                • <a href="BUSINESS_LOGIC_GUIDE.md" style="color: #667eea;">BUSINESS_LOGIC_GUIDE.md</a> - RFQ/Order workflow
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Check if server is running
+        fetch('login.html')
+            .then(response => {
+                if (response.ok) {
+                    document.getElementById('serverStatus').className = 'status success';
+                    document.getElementById('serverStatus').innerHTML = '<strong>✅ Server is running! Ready to use.</strong>';
+                    document.getElementById('loginBtn').style.display = 'inline-block';
+                } else {
+                    throw new Error('Server not responding');
+                }
+            })
+            .catch(error => {
+                document.getElementById('serverStatus').className = 'status error';
+                document.getElementById('serverStatus').innerHTML = '<strong>❌ Server not running.</strong> Please run <code>run.bat</code> or start server manually.';
+                document.getElementById('loginBtn').style.display = 'none';
+            });
+    </script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Orders</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #4CAF50;
+            padding-bottom: 10px;
+        }
+        .button {
+            background: #4CAF50;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+        }
+        .button:hover {
+            background: #45a049;
+        }
+        .button.danger {
+            background: #f44336;
+        }
+        .button.info {
+            background: #2196F3;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-left: 4px solid #4CAF50;
+            border-radius: 4px;
+        }
+        .error {
+            border-left-color: #f44336;
+            background: #ffebee;
+        }
+        pre {
+            background: #263238;
+            color: #aed581;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .step {
+            margin: 20px 0;
+            padding: 20px;
+            background: #e3f2fd;
+            border-radius: 8px;
+            border-left: 4px solid #2196F3;
+        }
+        .step h2 {
+            margin-top: 0;
+            color: #1976d2;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🛒 Orders Debug Tool</h1>
+        
+        <div class="step">
+            <h2>Step 1: Check Orders in Storage</h2>
+            <button class="button info" onclick="checkOrders()">Check Orders</button>
+            <div id="checkResult"></div>
+        </div>
+        
+        <div class="step">
+            <h2>Step 2: Create Test Order</h2>
+            <button class="button" onclick="createTestOrder()">Create Test Order</button>
+            <div id="createResult"></div>
+        </div>
+        
+        <div class="step">
+            <h2>Step 3: Clear All Orders</h2>
+            <button class="button danger" onclick="clearOrders()">Clear All Orders</button>
+            <p style="color: #666; font-size: 14px;">⚠️ This will delete all orders</p>
+        </div>
+        
+        <div class="step">
+            <h2>Step 4: Go to Pages</h2>
+            <button class="button" onclick="window.location.href='rfq-management.html'">
+                📋 RFQ Management
+            </button>
+            <button class="button" onclick="window.location.href='orders.html'">
+                🛒 Orders
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function checkOrders() {
+            const result = document.getElementById('checkResult');
+            const orders = JSON.parse(localStorage.getItem('orders') || '[]');
+            
+            if (orders.length === 0) {
+                result.innerHTML = `
+                    <div class="result error">
+                        <strong>❌ No Orders Found</strong>
+                        <p>localStorage is empty or has no orders</p>
+                        <p style="margin-top: 10px;">To create an order:</p>
+                        <ol style="margin-left: 20px;">
+                            <li>Go to RFQ Management</li>
+                            <li>Create an RFQ</li>
+                            <li>Submit it</li>
+                            <li>Create Quotation</li>
+                            <li>Approve it</li>
+                            <li>Click "Create Order"</li>
+                        </ol>
+                    </div>
+                `;
+            } else {
+                result.innerHTML = `
+                    <div class="result">
+                        <strong>✅ Found ${orders.length} Order(s)</strong>
+                        <pre>${JSON.stringify(orders, null, 2)}</pre>
+                    </div>
+                `;
+            }
+        }
+        
+        function createTestOrder() {
+            const result = document.getElementById('createResult');
+            
+            const orders = JSON.parse(localStorage.getItem('orders') || '[]');
+            const orderNumber = `ORD-${new Date().getFullYear()}-${String(orders.length + 1).padStart(3, '0')}`;
+            
+            const testOrder = {
+                id: Date.now(),
+                orderNumber: orderNumber,
+                rfqId: Date.now() - 1000,
+                rfqNumber: 'RFQ-2024-TEST',
+                quotationNumber: 'QUO-2024-TEST',
+                customer: 'Test Customer Inc',
+                customerId: Date.now(),
+                orderDate: new Date().toISOString().split('T')[0],
+                items: [
+                    {
+                        id: 1,
+                        description: 'Test Product',
+                        quantity: 10,
+                        unitPrice: 5000,
+                        total: 50000
+                    }
+                ],
+                subtotal: 50000,
+                taxRate: 10,
+                taxAmount: 5000,
+                totalAmount: 55000,
+                paymentTerms: 'Net-30',
+                paymentNotes: 'Test order for debugging',
+                status: 'Pending',
+                paymentStatus: 'Pending',
+                created: new Date().toISOString()
+            };
+            
+            orders.push(testOrder);
+            localStorage.setItem('orders', JSON.stringify(orders));
+            
+            result.innerHTML = `
+                <div class="result">
+                    <strong>✅ Test Order Created!</strong>
+                    <p>Order Number: <strong>${orderNumber}</strong></p>
+                    <p>Total Orders: <strong>${orders.length}</strong></p>
+                    <pre>${JSON.stringify(testOrder, null, 2)}</pre>
+                    <button class="button" onclick="window.location.href='orders.html'" style="margin-top: 15px;">
+                        View in Orders Page
+                    </button>
+                </div>
+            `;
+        }
+        
+        function clearOrders() {
+            if (confirm('Are you sure you want to delete ALL orders?')) {
+                localStorage.removeItem('orders');
+                alert('✅ All orders cleared!');
+                checkOrders();
+            }
+        }
+        
+        // Auto-check on load
+        window.addEventListener('DOMContentLoaded', () => {
+            checkOrders();
+        });
+    </script>
+</body>
+</html>

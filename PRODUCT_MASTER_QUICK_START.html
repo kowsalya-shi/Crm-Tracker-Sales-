@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📦 Product Master - Quick Start</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .section {
+            margin: 30px 0;
+        }
+        
+        .section h2 {
+            color: #667eea;
+            font-size: 32px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .card {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+        }
+        
+        .card h3 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+        
+        .card p {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .steps {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+        
+        .step {
+            display: flex;
+            align-items: flex-start;
+            margin: 20px 0;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+        }
+        
+        .step-number {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 20px;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+        
+        .step-content h4 {
+            color: #333;
+            margin-bottom: 8px;
+        }
+        
+        .step-content p {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin: 10px;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+        
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .feature-list li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+        
+        .feature-list li:before {
+            content: '✅';
+            position: absolute;
+            left: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📦 Product Master</h1>
+            <p>Quick Start Guide - Get Started in 5 Minutes</p>
+        </div>
+        
+        <div class="content">
+            <div style="text-align: center; margin-bottom: 30px;">
+                <a href="products.html" class="btn">🚀 Open Product Master</a>
+                <a href="PRODUCT_MASTER_GUIDE.md" class="btn" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">
+                    📚 Full Documentation
+                </a>
+            </div>
+            
+            <div class="section">
+                <h2>🎯 Key Features</h2>
+                <div class="cards">
+                    <div class="card">
+                        <h3>📝 Product Management</h3>
+                        <ul class="feature-list">
+                            <li>Add/Edit/Delete products</li>
+                            <li>Auto-generate product codes</li>
+                            <li>Category management</li>
+                            <li>Stock level tracking</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>📊 Excel Integration</h3>
+                        <ul class="feature-list">
+                            <li>Import from Excel</li>
+                            <li>Export to Excel</li>
+                            <li>Download template</li>
+                            <li>Bulk updates</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>🔍 Search & Filter</h3>
+                        <ul class="feature-list">
+                            <li>Search by code/name</li>
+                            <li>Filter by category</li>
+                            <li>Filter by status</li>
+                            <li>Filter by stock level</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>🚀 Quick Start - 3 Easy Steps</h2>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Add Your First Product</h4>
+                            <p>Click "Add Product" button → Fill in details → Save. Product code is auto-generated!</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Or Import from Excel</h4>
+                            <p>Click "Import Excel" → Download Template → Fill with your products → Upload. Done!</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Use in RFQs & Orders</h4>
+                            <p>Products are now available in RFQ creation. Select products and prices auto-fill!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>📥 Excel Import Guide</h2>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Download Template</h4>
+                            <p>Click "Import Excel" → "Download Template" → Opens Excel with sample data</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Fill Your Data</h4>
+                            <p>Replace sample data with your products. Required: Code, Name, Category, Price, Stock</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Upload & Import</h4>
+                            <p>Select your file → Preview data → Click "Import Products" → Done!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>💡 Pro Tips</h2>
+                <div class="cards">
+                    <div class="card">
+                        <h3>Product Codes</h3>
+                        <p>Use consistent format like PRD-0001, PRD-0002. System auto-generates but you can customize.</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Stock Alerts</h3>
+                        <p>Set Min Stock Level to get low stock alerts. Default is 10 units.</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Categories</h3>
+                        <p>Use standard categories: Electronics, Software, Hardware, Services, etc.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 40px; padding: 30px; background: #f8f9fa; border-radius: 15px;">
+                <h2 style="color: #333; margin-bottom: 20px;">Ready to Start?</h2>
+                <a href="products.html" class="btn">🚀 Open Product Master</a>
+                <p style="margin-top: 20px; color: #666;">
+                    Need help? Check the <a href="PRODUCT_MASTER_GUIDE.md" style="color: #667eea;">complete guide</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

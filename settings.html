@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - CRM Tracker</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar" id="sidebar">
+            <div class="logo">
+                <i class="fas fa-chart-line"></i>
+                <h2>CRM Tracker</h2>
+            </div>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item"><i class="fas fa-home"></i> Dashboard</a>
+                <a href="leads.html" class="nav-item"><i class="fas fa-users"></i> Leads</a>
+                <a href="customers.html" class="nav-item"><i class="fas fa-user-tie"></i> Customers</a>
+                <a href="tasks.html" class="nav-item"><i class="fas fa-tasks"></i> Tasks</a>
+                <a href="deals.html" class="nav-item"><i class="fas fa-handshake"></i> Deals</a>
+                <a href="calendar.html" class="nav-item"><i class="fas fa-calendar"></i> Calendar</a>
+                <a href="reports.html" class="nav-item"><i class="fas fa-chart-bar"></i> Reports</a>
+                <a href="settings.html" class="nav-item active"><i class="fas fa-cog"></i> Settings</a>
+            </nav>
+            <div class="user-profile">
+                <img src="https://via.placeholder.com/40" alt="User">
+                <div class="user-info">
+                    <span class="user-name" id="userName">Admin User</span>
+                    <span class="user-role" id="userRole">Administrator</span>
+                </div>
+                <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i></button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <button class="menu-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+                <h1>Settings</h1>
+            </header>
+
+            <div class="content">
+                <div class="settings-tabs">
+                    <button class="tab-btn active" onclick="showTab('users')">User Management</button>
+                    <button class="tab-btn" onclick="showTab('roles')">Roles & Permissions</button>
+                    <button class="tab-btn" onclick="showTab('email')">Email Config</button>
+                    <button class="tab-btn" onclick="showTab('audit')">Audit Logs</button>
+                </div>
+
+                <!-- User Management Tab -->
+                <div id="usersTab" class="tab-content active">
+                    <div class="section-header">
+                        <h2>User Management</h2>
+                        <div>
+                            <button class="btn-secondary" onclick="loadSettings()" style="margin-right: 10px;">
+                                <i class="fas fa-sync"></i> Refresh
+                            </button>
+                            <button class="btn-primary" onclick="openUserModal()">
+                                <i class="fas fa-plus"></i> Add User
+                            </button>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Role</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Roles Tab -->
+                <div id="rolesTab" class="tab-content">
+                    <div class="section-header">
+                        <h2>Roles & Permissions</h2>
+                        <button class="btn-primary" onclick="openRoleModal()">
+                            <i class="fas fa-plus"></i> Create Role
+                        </button>
+                    </div>
+                    <div class="roles-grid" id="rolesGrid"></div>
+                </div>
+
+                <!-- Email Config Tab -->
+                <div id="emailTab" class="tab-content">
+                    <h2>Email Configuration</h2>
+                    <form id="emailConfigForm" class="settings-form">
+                        <div class="form-group">
+                            <label>SMTP Host</label>
+                            <input type="text" id="smtpHost" placeholder="smtp.gmail.com">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>SMTP Port</label>
+                                <input type="number" id="smtpPort" placeholder="587">
+                            </div>
+                            <div class="form-group">
+                                <label>Encryption</label>
+                                <select id="smtpEncryption">
+                                    <option value="tls">TLS</option>
+                                    <option value="ssl">SSL</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" id="smtpEmail">
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="smtpPassword">
+                        </div>
+                        <button type="submit" class="btn-primary">Save Configuration</button>
+                    </form>
+                </div>
+
+                <!-- Audit Logs Tab -->
+                <div id="auditTab" class="tab-content">
+                    <h2>Audit Logs</h2>
+                    <div class="filters-bar">
+                        <input type="date" id="auditStartDate" class="filter-input">
+                        <input type="date" id="auditEndDate" class="filter-input">
+                        <select id="auditAction" class="filter-select">
+                            <option value="">All Actions</option>
+                            <option value="create">Create</option>
+                            <option value="update">Update</option>
+                            <option value="delete">Delete</option>
+                            <option value="login">Login</option>
+                        </select>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Timestamp</th>
+                                    <th>User</th>
+                                    <th>Action</th>
+                                    <th>Resource</th>
+                                    <th>Details</th>
+                                </tr>
+                            </thead>
+                            <tbody id="auditTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- User Modal -->
+    <div id="userModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="userModalTitle">Add User</h2>
+                <button class="close-btn" onclick="closeUserModal()">&times;</button>
+            </div>
+            <form id="userForm">
+                <input type="hidden" id="userId">
+                <div class="form-group">
+                    <label>Name *</label>
+                    <input type="text" id="userFormName" required>
+                </div>
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input type="email" id="userFormEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Password *</label>
+                    <input type="password" id="userFormPassword" required>
+                </div>
+                <div class="form-group">
+                    <label>Role *</label>
+                    <select id="userFormRole" required>
+                        <option value="">Select Role</option>
+                        <option value="Admin">Admin</option>
+                        <option value="Manager">Manager</option>
+                        <option value="Sales Executive">Sales Executive</option>
+                        <option value="Support">Support</option>
+                    </select>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeUserModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Save User</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Role Modal -->
+    <div id="roleModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create Role</h2>
+                <button class="close-btn" onclick="closeRoleModal()">&times;</button>
+            </div>
+            <form id="roleForm">
+                <div class="form-group">
+                    <label>Role Name *</label>
+                    <input type="text" id="roleName" required>
+                </div>
+                <div class="form-group">
+                    <label>Permissions</label>
+                    <div class="permissions-grid">
+                        <label><input type="checkbox" value="create_lead"> Create Lead</label>
+                        <label><input type="checkbox" value="edit_lead"> Edit Lead</label>
+                        <label><input type="checkbox" value="delete_lead"> Delete Lead</label>
+                        <label><input type="checkbox" value="view_reports"> View Reports</label>
+                        <label><input type="checkbox" value="export_data"> Export Data</label>
+                        <label><input type="checkbox" value="manage_users"> Manage Users</label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeRoleModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Create Role</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/notifications.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/settings.js"></script>
+</body>
+</html>

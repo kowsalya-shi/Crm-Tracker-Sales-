@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Automation - CRM Tracker</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .test-section {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .test-section h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .test-button {
+            margin: 10px 5px;
+            padding: 10px 20px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .test-button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        
+        .test-button.success {
+            background: var(--success);
+        }
+        
+        .test-button.danger {
+            background: var(--danger);
+        }
+        
+        .test-result {
+            background: var(--bg-main);
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+            font-family: monospace;
+            font-size: 13px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .test-result.success {
+            border-left: 4px solid var(--success);
+        }
+        
+        .test-result.error {
+            border-left: 4px solid var(--danger);
+        }
+        
+        .test-result.info {
+            border-left: 4px solid var(--primary);
+        }
+        
+        .status-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        
+        .status-indicator.active {
+            background: var(--success);
+            box-shadow: 0 0 8px var(--success);
+        }
+        
+        .status-indicator.inactive {
+            background: var(--text-secondary);
+        }
+        
+        .automation-status {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .status-card {
+            background: var(--bg-card);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 3px solid var(--border-color);
+        }
+        
+        .status-card.active {
+            border-left-color: var(--success);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar" id="sidebar">
+            <div class="logo">
+                <i class="fas fa-chart-line"></i>
+                <h2>CRM Tracker</h2>
+            </div>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item"><i class="fas fa-home"></i> Dashboard</a>
+                <a href="leads.html" class="nav-item"><i class="fas fa-users"></i> Leads</a>
+                <a href="automation.html" class="nav-item"><i class="fas fa-robot"></i> Automation</a>
+                <a href="test-automation.html" class="nav-item active"><i class="fas fa-vial"></i> Test Automation</a>
+            </nav>
+            <div class="user-profile">
+                <i class="fas fa-user-circle" style="font-size: 40px; color: var(--primary);"></i>
+                <div class="user-info">
+                    <span class="user-name" id="userName">Test User</span>
+                    <span class="user-role" id="userRole">Administrator</span>
+                </div>
+                <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i></button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <button class="menu-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+                <h1><i class="fas fa-vial"></i> Automation Testing Suite</h1>
+                <div class="header-actions">
+                    <button class="btn-secondary" onclick="runAllTests()">
+                        <i class="fas fa-play"></i> Run All Tests
+                    </button>
+                    <button class="btn-secondary" onclick="clearResults()">
+                        <i class="fas fa-trash"></i> Clear Results
+                    </button>
+                </div>
+            </header>
+
+            <div class="content">
+                <!-- Automation Status -->
+                <div class="test-section">
+                    <h3><i class="fas fa-info-circle"></i> Automation Status</h3>
+                    <div class="automation-status" id="automationStatus"></div>
+                </div>
+
+                <!-- Test 1: Follow-up Reminders -->
+                <div class="test-section">
+                    <h3><i class="fas fa-bell"></i> Test Follow-up Reminders</h3>
+                    <p>Tests automatic reminder generation for overdue follow-ups</p>
+                    <button class="test-button" onclick="testFollowUpReminders()">
+                        <i class="fas fa-play"></i> Test Follow-up Reminders
+                    </button>
+                    <button class="test-button success" onclick="createOverdueLead()">
+                        <i class="fas fa-plus"></i> Create Overdue Lead
+                    </button>
+                    <div id="followupResult" class="test-result" style="display:none;"></div>
+                </div>
+
+                <!-- Test 2: Lead Assignment -->
+                <div class="test-section">
+                    <h3><i class="fas fa-user-plus"></i> Test Lead Assignment</h3>
+                    <p>Tests automatic lead assignment using round-robin</p>
+                    <button class="test-button" onclick="testLeadAssignment()">
+                        <i class="fas fa-play"></i> Test Assignment
+                    </button>
+                    <button class="test-button success" onclick="createUnassignedLead()">
+                        <i class="fas fa-plus"></i> Create Unassigned Lead
+                    </button>
+                    <button class="test-button" onclick="viewAssignmentStats()">
+                        <i class="fas fa-chart-bar"></i> View Stats
+                    </button>
+                    <div id="assignmentResult" class="test-result" style="display:none;"></div>
+                </div>
+
+                <!-- Test 3: Email Sequences -->
+                <div class="test-section">
+                    <h3><i class="fas fa-envelope"></i> Test Email Sequences</h3>
+                    <p>Tests automated email sending logic</p>
+                    <button class="test-button" onclick="testEmailSequences()">
+                        <i class="fas fa-play"></i> Test Email Logic
+                    </button>
+                    <button class="test-button success" onclick="createNewLeadForEmail()">
+                        <i class="fas fa-plus"></i> Create New Lead
+                    </button>
+                    <button class="test-button" onclick="simulateEmailSent()">
+                        <i class="fas fa-paper-plane"></i> Simulate Email Sent
+                    </button>
+                    <div id="emailResult" class="test-result" style="display:none;"></div>
+                </div>
+
+                <!-- Test 4: Lead Scoring -->
+                <div class="test-section">
+                    <h3><i class="fas fa-star"></i> Test Lead Scoring</h3>
+                    <p>Tests automatic lead scoring algorithm</p>
+                    <button class="test-button" onclick="testLeadScoring()">
+                        <i class="fas fa-play"></i> Test Scoring
+                    </button>
+                    <button class="test-button success" onclick="createHighValueLead()">
+                        <i class="fas fa-plus"></i> Create High-Value Lead
+                    </button>
+                    <button class="test-button" onclick="viewLeadScores()">
+                        <i class="fas fa-list"></i> View All Scores
+                    </button>
+                    <div id="scoringResult" class="test-result" style="display:none;"></div>
+                </div>
+
+                <!-- Test 5: Workflow Execution -->
+                <div class="test-section">
+                    <h3><i class="fas fa-cogs"></i> Test Workflow Execution</h3>
+                    <p>Tests custom workflow triggers and actions</p>
+                    <button class="test-button" onclick="testWorkflowExecution()">
+                        <i class="fas fa-play"></i> Test Workflows
+                    </button>
+                    <button class="test-button success" onclick="createTestWorkflow()">
+                        <i class="fas fa-plus"></i> Create Test Workflow
+                    </button>
+                    <button class="test-button danger" onclick="clearTestWorkflows()">
+                        <i class="fas fa-trash"></i> Clear Test Workflows
+                    </button>
+                    <div id="workflowResult" class="test-result" style="display:none;"></div>
+                </div>
+
+                <!-- Test 6: Status Notifications -->
+                <div class="test-section">
+                    <h3><i class="fas fa-comment-dots"></i> Test Status Notifications</h3>
+                    <p>Tests notification system for status changes</p>
+                    <button class="test-button" onclick="testStatusNotifications()">
+                        <i class="fas fa-play"></i> Test Notifications
+                    </button>
+                    <button class="test-button success" onclick="simulateStatusChange()">
+                        <i class="fas fa-exchange-alt"></i> Simulate Status Change
+                    </button>
+                    <div id="notificationResult" class="test-result" style="display:none;"></div>
+                </div>
+
+                <!-- Performance Test -->
+                <div class="test-section">
+                    <h3><i class="fas fa-tachometer-alt"></i> Performance Test</h3>
+                    <p>Tests automation performance with bulk operations</p>
+                    <button class="test-button" onclick="testPerformance()">
+                        <i class="fas fa-play"></i> Run Performance Test
+                    </button>
+                    <button class="test-button success" onclick="createBulkLeads()">
+                        <i class="fas fa-plus"></i> Create 50 Test Leads
+                    </button>
+                    <button class="test-button danger" onclick="clearTestData()">
+                        <i class="fas fa-trash"></i> Clear Test Data
+                    </button>
+                    <div id="performanceResult" class="test-result" style="display:none;"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/notifications.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/test-automation.js"></script>
+</body>
+</html>

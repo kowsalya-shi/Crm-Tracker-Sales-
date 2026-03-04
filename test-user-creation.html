@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test User Creation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #0f172a;
+            color: #f1f5f9;
+        }
+        .card {
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+        h1 { color: #3b82f6; }
+        button {
+            background: #1e40af;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 10px 5px;
+            font-size: 16px;
+        }
+        button:hover { background: #1e3a8a; }
+        .output {
+            background: #0f172a;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 15px 0;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        pre {
+            color: #10b981;
+            font-size: 13px;
+        }
+        .success { color: #10b981; }
+        .error { color: #ef4444; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>🧪 Test User Creation</h1>
+        <p>Test if user creation is working properly</p>
+    </div>
+
+    <div class="card">
+        <h2>Actions:</h2>
+        <button onclick="viewCurrentUsers()">View Current Users</button>
+        <button onclick="createTestUser()">Create Test User</button>
+        <button onclick="clearUsers()">Clear All Users</button>
+        <button onclick="resetToDefault()">Reset to Default Users</button>
+    </div>
+
+    <div class="card">
+        <h2>Output:</h2>
+        <div id="output" class="output"></div>
+    </div>
+
+    <div class="card">
+        <a href="settings.html" style="color: #3b82f6;">← Go to Settings Page</a>
+    </div>
+
+    <script src="js/notifications.js"></script>
+    <script src="js/api.js"></script>
+    <script>
+        const output = document.getElementById('output');
+
+        function log(message, type = 'info') {
+            const color = type === 'success' ? '#10b981' : type === 'error' ? '#ef4444' : '#f1f5f9';
+            output.innerHTML += `<div style="color: ${color}; margin: 5px 0;">${message}</div>`;
+            output.scrollTop = output.scrollHeight;
+        }
+
+        function viewCurrentUsers() {
+            output.innerHTML = '';
+            log('📋 Fetching users from localStorage...', 'info');
+            
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            log(`Found ${users.length} users:`, 'success');
+            log('<pre>' + JSON.stringify(users, null, 2) + '</pre>');
+        }
+
+        async function createTestUser() {
+            output.innerHTML = '';
+            log('➕ Creating test user...', 'info');
+            
+            const testUser = {
+                name: 'Test User ' + Date.now(),
+                email: 'test' + Date.now() + '@example.com',
+                password: 'test123',
+                role: 'Sales Executive',
+                status: 'Active'
+            };
+            
+            log('User data: ' + JSON.stringify(testUser, null, 2));
+            
+            try {
+                const result = await api.createUser(testUser);
+                log('✅ User created successfully!', 'success');
+                log('Result: ' + JSON.stringify(result, null, 2));
+                
+                // Verify it was saved
+                const users = JSON.parse(localStorage.getItem('users') || '[]');
+                log(`Total users now: ${users.length}`, 'success');
+                
+                showSuccess('Test user created successfully!');
+            } catch (error) {
+                log('❌ Error creating user: ' + error.message, 'error');
+                showError('Failed to create user');
+            }
+        }
+
+        function clearUsers() {
+            if (!confirm('Are you sure you want to clear all users?')) return;
+            
+            output.innerHTML = '';
+            localStorage.setItem('users', '[]');
+            log('🗑️ All users cleared', 'success');
+            showSuccess('All users cleared');
+        }
+
+        function resetToDefault() {
+            output.innerHTML = '';
+            log('🔄 Resetting to default users...', 'info');
+            
+            const defaultUsers = [
+                { id: 1, companyId: null, name: 'Super Admin', email: 'superadmin@crm.com', password: 'super123', role: 'Super Admin', status: 'Active' },
+                { id: 2, companyId: 1, name: 'Admin User', email: 'admin@crm.com', password: 'admin123', role: 'Admin', status: 'Active' },
+                { id: 3, companyId: 1, name: 'Manager User', email: 'manager@crm.com', password: 'manager123', role: 'Manager', status: 'Active' },
+                { id: 4, companyId: 1, name: 'Sales Rep 1', email: 'sales@crm.com', password: 'sales123', role: 'Sales Executive', status: 'Active' },
+                { id: 5, companyId: 2, name: 'Marketing Admin', email: 'admin@marketing.com', password: 'admin123', role: 'Admin', status: 'Active' },
+                { id: 6, companyId: 2, name: 'Marketing Manager', email: 'manager@marketing.com', password: 'manager123', role: 'Manager', status: 'Active' },
+                { id: 7, companyId: 3, name: 'Finance Admin', email: 'admin@finance.com', password: 'admin123', role: 'Admin', status: 'Active' }
+            ];
+            
+            localStorage.setItem('users', JSON.stringify(defaultUsers));
+            log('✅ Reset complete!', 'success');
+            log(`${defaultUsers.length} default users restored`);
+            showSuccess('Users reset to default');
+        }
+
+        // Initial view
+        viewCurrentUsers();
+    </script>
+</body>
+</html>

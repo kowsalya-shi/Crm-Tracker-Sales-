@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RFQ Management - CRM Tracker</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .rfq-workflow {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: var(--bg-card);
+            border-radius: 12px;
+            overflow-x: auto;
+        }
+        
+        .workflow-stage {
+            flex: 1;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+        }
+        
+        .workflow-stage::after {
+            content: '→';
+            position: absolute;
+            right: -20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 24px;
+            color: var(--text-secondary);
+        }
+        
+        .workflow-stage:last-child::after {
+            content: '';
+        }
+        
+        .stage-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--bg-main);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-size: 24px;
+            color: var(--text-secondary);
+            border: 3px solid var(--border-color);
+        }
+        
+        .stage-icon.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .stage-icon.completed {
+            background: var(--success);
+            color: white;
+            border-color: var(--success);
+        }
+        
+        .stage-name {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 5px;
+        }
+        
+        .stage-count {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        
+        .rfq-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+        }
+        
+        .rfq-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 20px;
+            border-left: 4px solid var(--primary);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .rfq-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        
+        .rfq-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 15px;
+        }
+        
+        .rfq-number {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .rfq-status {
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .status-draft { background: rgba(148, 163, 184, 0.2); color: var(--text-secondary); }
+        .status-submitted { background: rgba(59, 130, 246, 0.2); color: var(--primary); }
+        .status-quoted { background: rgba(245, 158, 11, 0.2); color: #f59e0b; }
+        .status-approved { background: rgba(16, 185, 129, 0.2); color: var(--success); }
+        .status-ordered { background: rgba(139, 92, 246, 0.2); color: #8b5cf6; }
+        .status-rejected { background: rgba(239, 68, 68, 0.2); color: var(--danger); }
+        
+        .rfq-details {
+            margin-bottom: 15px;
+        }
+        
+        .rfq-detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        .rfq-detail-label {
+            color: var(--text-secondary);
+        }
+        
+        .rfq-detail-value {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+        
+        .rfq-items {
+            background: var(--bg-main);
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-size: 13px;
+        }
+        
+        .rfq-actions {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .item-list {
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        .item-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px;
+            background: var(--bg-card);
+            margin-bottom: 5px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar" id="sidebar">
+            <div class="logo">
+                <i class="fas fa-chart-line"></i>
+                <h2>CRM Tracker</h2>
+            </div>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item"><i class="fas fa-home"></i> Dashboard</a>
+                <a href="leads.html" class="nav-item"><i class="fas fa-users"></i> Leads</a>
+                <a href="customers.html" class="nav-item"><i class="fas fa-user-tie"></i> Customers</a>
+                <a href="products.html" class="nav-item"><i class="fas fa-box"></i> Products</a>
+                <a href="rfq-management.html" class="nav-item active"><i class="fas fa-file-invoice"></i> RFQ/Quotations</a>
+                <a href="orders.html" class="nav-item"><i class="fas fa-shopping-cart"></i> Orders</a>
+                <a href="payments.html" class="nav-item"><i class="fas fa-credit-card"></i> Payments</a>
+                <a href="pipeline.html" class="nav-item"><i class="fas fa-stream"></i> Pipeline</a>
+                <a href="automation.html" class="nav-item"><i class="fas fa-robot"></i> Automation</a>
+                <a href="reports.html" class="nav-item"><i class="fas fa-chart-bar"></i> Reports</a>
+            </nav>
+            <div class="user-profile">
+                <i class="fas fa-user-circle" style="font-size: 40px; color: var(--primary);"></i>
+                <div class="user-info">
+                    <span class="user-name" id="userName">User</span>
+                    <span class="user-role" id="userRole">Role</span>
+                </div>
+                <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i></button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <button class="menu-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+                <h1><i class="fas fa-file-invoice"></i> RFQ & Quotation Management</h1>
+                <div class="header-actions">
+                    <button class="btn-secondary" onclick="exportRFQs()">
+                        <i class="fas fa-file-excel"></i> Export
+                    </button>
+                    <button class="btn-primary" onclick="createRFQ()">
+                        <i class="fas fa-plus"></i> Create RFQ
+                    </button>
+                </div>
+            </header>
+
+            <div class="content">
+                <!-- Workflow Visualization -->
+                <div class="rfq-workflow">
+                    <div class="workflow-stage">
+                        <div class="stage-icon" id="stage-draft">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <div class="stage-name">Draft</div>
+                        <div class="stage-count" id="count-draft">0</div>
+                    </div>
+                    <div class="workflow-stage">
+                        <div class="stage-icon" id="stage-submitted">
+                            <i class="fas fa-paper-plane"></i>
+                        </div>
+                        <div class="stage-name">Submitted</div>
+                        <div class="stage-count" id="count-submitted">0</div>
+                    </div>
+                    <div class="workflow-stage">
+                        <div class="stage-icon" id="stage-quoted">
+                            <i class="fas fa-file-invoice-dollar"></i>
+                        </div>
+                        <div class="stage-name">Quoted</div>
+                        <div class="stage-count" id="count-quoted">0</div>
+                    </div>
+                    <div class="workflow-stage">
+                        <div class="stage-icon" id="stage-approved">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stage-name">Approved</div>
+                        <div class="stage-count" id="count-approved">0</div>
+                    </div>
+                    <div class="workflow-stage">
+                        <div class="stage-icon" id="stage-ordered">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="stage-name">Ordered</div>
+                        <div class="stage-count" id="count-ordered">0</div>
+                    </div>
+                </div>
+
+                <!-- Filters -->
+                <div class="filters-bar">
+                    <input type="text" id="searchRFQ" placeholder="Search RFQs..." class="search-input">
+                    <select id="statusFilter" class="filter-select" onchange="filterRFQs()">
+                        <option value="">All Status</option>
+                        <option value="Draft">Draft</option>
+                        <option value="Submitted">Submitted</option>
+                        <option value="Quoted">Quoted</option>
+                        <option value="Approved">Approved</option>
+                        <option value="Ordered">Ordered</option>
+                        <option value="Rejected">Rejected</option>
+                    </select>
+                    <select id="customerFilter" class="filter-select" onchange="filterRFQs()">
+                        <option value="">All Customers</option>
+                    </select>
+                </div>
+
+                <!-- RFQ Grid -->
+                <div class="rfq-grid" id="rfqGrid"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- RFQ Modal -->
+    <div id="rfqModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2 id="modalTitle">Create RFQ</h2>
+                <button class="close-btn" onclick="closeRFQModal()">&times;</button>
+            </div>
+            <form id="rfqForm">
+                <input type="hidden" id="rfqId">
+                
+                <div class="form-section">
+                    <h3><i class="fas fa-info-circle"></i> RFQ Information</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>RFQ Number *</label>
+                            <input type="text" id="rfqNumber" required readonly>
+                        </div>
+                        <div class="form-group">
+                            <label>Customer *</label>
+                            <select id="rfqCustomer" required>
+                                <option value="">Select Customer</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Request Date *</label>
+                            <input type="date" id="requestDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Required By Date</label>
+                            <input type="date" id="requiredByDate">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea id="rfqDescription" rows="3"></textarea>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3><i class="fas fa-list"></i> Line Items</h3>
+                    <div id="lineItems"></div>
+                    <button type="button" class="btn-secondary" onclick="addLineItem()">
+                        <i class="fas fa-plus"></i> Add Item
+                    </button>
+                </div>
+
+                <div class="form-section">
+                    <h3><i class="fas fa-calculator"></i> Totals</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Subtotal</label>
+                            <input type="number" id="subtotal" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label>Tax (%)</label>
+                            <input type="number" id="taxRate" value="0" step="0.01" onchange="calculateTotals()">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Tax Amount</label>
+                            <input type="number" id="taxAmount" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label>Total Amount</label>
+                            <input type="number" id="totalAmount" readonly style="font-weight: 600; font-size: 18px;">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3><i class="fas fa-credit-card"></i> Payment Terms</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Payment Terms</label>
+                            <select id="paymentTerms">
+                                <option value="Advance">Advance Payment</option>
+                                <option value="Quarterly">Quarterly Payment</option>
+                                <option value="Half-Yearly">Half-Yearly Payment</option>
+                                <option value="Annual">Annual Payment</option>
+                                <option value="Net-30">Net 30 Days</option>
+                                <option value="Net-60">Net 60 Days</option>
+                                <option value="Custom">Custom Terms</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Payment Notes</label>
+                            <textarea id="paymentNotes" rows="2" placeholder="Additional payment terms or conditions..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeRFQModal()">Cancel</button>
+                    <button type="button" class="btn-secondary" onclick="saveRFQDraft()">Save as Draft</button>
+                    <button type="submit" class="btn-primary">Submit RFQ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/notifications.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/demo-data-generator.js"></script>
+    <script src="js/rfq-management.js?v=2.1"></script>
+</body>
+</html>

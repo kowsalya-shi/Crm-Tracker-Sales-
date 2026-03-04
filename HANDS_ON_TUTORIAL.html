@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hands-On Tutorial - CRM Tracker</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .tutorial-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .tutorial-header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        .tutorial-header h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+        
+        .tutorial-header p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+        
+        .section {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-left: 5px solid var(--primary);
+        }
+        
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .section-icon {
+            font-size: 32px;
+            color: var(--primary);
+        }
+        
+        .section-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .step {
+            background: var(--bg-main);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 3px solid var(--primary);
+        }
+        
+        .step-number {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-weight: 600;
+            margin-right: 10px;
+        }
+        
+        .step-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+        
+        .step-description {
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        
+        .action-button {
+            display: inline-block;
+            padding: 12px 24px;
+            background: var(--primary);
+            color: white;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-right: 10px;
+            margin-top: 10px;
+        }
+        
+        .action-button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        
+        .action-button.secondary {
+            background: var(--text-secondary);
+        }
+        
+        .action-button.success {
+            background: var(--success);
+        }
+        
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .checklist li {
+            padding: 10px;
+            margin-bottom: 8px;
+            background: var(--bg-main);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .checklist li:hover {
+            background: rgba(59, 130, 246, 0.1);
+        }
+        
+        .checklist li.completed {
+            background: rgba(16, 185, 129, 0.1);
+            text-decoration: line-through;
+            opacity: 0.7;
+        }
+        
+        .checklist li::before {
+            content: '☐';
+            margin-right: 10px;
+            font-size: 18px;
+        }
+        
+        .checklist li.completed::before {
+            content: '✅';
+        }
+        
+        .tip-box {
+            background: rgba(59, 130, 246, 0.1);
+            border-left: 4px solid var(--primary);
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 15px;
+        }
+        
+        .tip-box strong {
+            color: var(--primary);
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: var(--bg-main);
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--success));
+            width: 0%;
+            transition: width 0.5s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+        
+        .quick-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .quick-link {
+            background: var(--bg-card);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .quick-link:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+        
+        .quick-link i {
+            font-size: 32px;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body style="background: var(--bg-main);">
+    <div class="tutorial-container">
+        <div class="tutorial-header">
+            <h1>🚀 Hands-On Tutorial</h1>
+            <p>Let's get you up and running with all the new features!</p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar">0%</div>
+            </div>
+        </div>
+
+        <!-- Section 1: Automation -->
+        <div class="section">
+            <div class="section-header">
+                <i class="fas fa-robot section-icon"></i>
+                <div>
+                    <div class="section-title">Part 1: Enable Automation</div>
+                    <p style="color: var(--text-secondary); margin: 0;">Make your CRM work for you automatically</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-title">
+                    <span class="step-number">1</span>
+                    Open Automation Page
+                </div>
+                <div class="step-description">
+                    Navigate to the automation control center where you can enable and manage all automations.
+                </div>
+                <a href="automation.html" class="action-button" target="_blank">
+                    <i class="fas fa-external-link-alt"></i> Open Automation Page
+                </a>
+            </div>
+
+            <div class="step">
+                <div class="step-title">
+                    <span class="step-number">2</span>
+                    Enable Follow-up Reminders
+                </div>
+                <div class="step-description">
+                    Click on the "Follow-up Reminders" card. The toggle will turn green when active. This ensures you never miss a follow-up!
+                </div>
+                <div class="tip-box">
+                    <strong>💡 Tip:</strong> This is the most important automation to enable first. It will check for overdue follow-ups every hour and create tasks automatically.
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-title">
+                    <span class="step-number">3</span>
+                    Enable Lead Assignment
+                </div>
+                <div class="step-description">
+                    Click on "Lead Assignment" card. This will automatically distribute new leads evenly among your BDEs using round-robin logic.
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-title">
+                    <span class="step-number">4</span>
+                    Enable Email Sequences
+                </div>
+                <div class="step-description">
+                    Click on "Email Sequences" card. This will automatically queue welcome emails for new leads and follow-up emails after 3 days.
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-title">
+                    <span class="step-number">5</span>
+                    Enable Lead Scoring
+                </div>
+                <div class="step-description">
+                    Click on "Lead Scoring" card. This will automatically calculate scores for all leads based on engagement, recency, and value.
+                </div>
+            </div>
+
+            <ul class="checklist">
+                <li onclick="toggleCheck(this)">Opened automation page</li>
+                <li onclick="toggleCheck(this)">Enabled Follow-up Reminders (green toggle)</li>
+                <li onclick="toggleCheck(this)">Enabled Lead Assignment (green toggle)</li>
+                <li onclick="toggleCheck(this)">Enabled Email Sequences (green toggle)</li>
+                <li onclick="toggleCheck(this)">Enabled Lead Scoring (green toggle)</li>
+            </ul>
+        </div>
+
+        <!-- Section 2: Testing -->
+        <div class="section">
+            <div class="section-header">
+                <i class="fas fa-vial section-icon"></i>
+                <div>
+                    <div class="section-title">Part 2: Test Your Automation</div>
+                    <p style="color: var(--text-secondary); margin: 0;">Verify everything is working correctly</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-title">
+                    <span class="step-number">1</span>
+                    Open Test Automation Page
+                </div>
+                <div class="step-description">
+                    This page has comprehensive tests for all automation features.
+                </div>
+                <a href="test-automation.html" class="action-button" target="_blank">
+                    <i class="fas fa-external-link-alt"></i> Open Test Page
+                </a>
+            </div>
+
+            <div class="step">
+                <div class="step-title">
+                    <span class="step-number">2</span>
+                    Run All Tests
+                </div>
+                <div class="step-description">
+                    Click the "Run All Tests" button in the header. This will test all 7 automation modules and show you the results.
+                </div>
+                <div class="tip-box">
+                    <strong>💡 What to expect:</strong> Tests will run for about 30-60 seconds. You'll see green checkmarks (✓) for passed tests and detailed results for each module.
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-title">
+                    <span class="step-number">3</span>
+                    Create Test Data
+                </div>
+                <div class="step-description">
+                    Click "Create 50 Test Leads" in the Performance Test section. This creates sample data you can experiment with.
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-title">
+                    <span class="step-number">4</span>
+                    Test Individual Features
+                </div>
+                <div class="step-description">
+                    Try these specific tests:
+                    <ul style="margin-top: 10px;">
+                        <li>Click "Create Overdue Lead" then "Test Follow-up Reminders"</li>
+                        <li>Click "Create Unassigned Lead" then "Test Assignment"</li>
+                        <li>Click "Create High-Value Lead" then "Test Scoring"</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-title">
+                    <span class="step-number">5</span>
+                    Clean Up Test Data
+                </div>
+                <div class="step-description">
+                    When done testing, click "Clear Test Data" to remove all test leads. This keeps your system clean.
+                </div>
+            </div>
+
+            <ul class="checklist">
+                <li onclick="toggleCheck(this)">Opened test automation page</li>
+                <li onclick="toggleCheck(this)">Ran all tests successfully</li>
+                <li onclick="toggleCheck(this)">Created test data</li>
+                <li onclick="toggleCheck(this)">Tested individual features</li>
+                <li onclick="toggleCheck(this)">Cleaned up test data</li>
+            </ul>
+        </div>
+
+        <!-- Section 3: Email Templates -->
+        <div class="section">
+            <div class="section-header">
+                <i class="fas fa-envelope section-icon"></i>
+                <div>
+                    <div class="section-title">Part 3: Setup Email Templates</div>
+                    <p style="color: var(--text-secondary); margin: 0;">Create professional, personalized emails</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-title">
+                    <span class="step-number">1</span>
+                    Open Email Templates Page
+                </div>
+                <div class="step-description">
+                    Navigate to the email template manager.
+                </div>
+                <a href="email-templates.html" class="action-button" target="_blank">
+                    <i class="fas fa-external-link-alt"></i> Open Email Templates
+                </a>
+            </div>
+
+            <div class="step">
+                <div class="step-title">
+                    <span class="step-number">2</span>
+                    Review Pre-built Templates
+                </div>
+                <div class="step-description">
+                    You'll see 5 professional templates already created:
+                    <ul style="margin-top: 10px;">
+                        <li><strong>Welcome Email</strong> - For new leads</li>
+                        <li><strong>Follow-up Email</strong> - For continued engagement</li>
+                        <li><strong>Proposal Email</strong> - For sending proposals</li>
+                        <li><strong>Meeting Reminder</strong> - For upcoming meetings</li>
+                        <li><strong>Thank You Email</strong> - After meetings</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-title">
+                    <span class="step-number">3</span>
+                    Edit a Template
+                </div>
+                <div class="step-description">
+                    Click "Edit" on the Welcome Email template. Customize it with your company's voice and style.
+                </div>
+                <div class="tip-box">
+                    <strong>💡 Variables you can use:</strong>
+                    <ul style="margin-top: 5px;">
+                        <li>{{contact_name}} - Contact's name</li>
+                        <li>{{company_name}} - Company name</li>
+                        <li>{{bde_name}} - Your BDE's name</li>
+                        <li>{{lead_source}} - Where the lead came from</li>
+                        <li>{{current_date}} - Today's date</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-title">
+                    <span class="step-number">4</span>
+                    Preview Your Template
+                </div>
+                <div class="step-description">
+                    Click the "Preview" button to see how your email will look with sample data. Variables will be replaced with example values.
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-title">
+                    <span class="step-number">5</span>
+                    Create a Custom Template
+                </div>
+                <div class="step-description">
+                    Click "Create Template" button. Try creating a custom template for your specific use case (e.g., "Product Demo Invitation").
+                </div>
+            </div>
+
+            <ul class="checklist">
+                <li onclick="toggleCheck(this)">Opened email templates page</li>
+                <li onclick="toggleCheck(this)">Reviewed all 5 pre-built templates</li>
+                <li onclick="toggleCheck(this)">Edited and customized a template</li>
+                <li onclick="toggleCheck(this)">Previewed template with variables</li>
+                <li onclick="toggleCheck(this)">Created a custom template</li>
+            </ul>
+        </div>
+
+        <!-- Section 4: Real-World Usage -->
+        <div class="section">
+            <div class="section-header">
+                <i class="fas fa-rocket section-icon"></i>
+                <div>
+                    <div class="section-title">Part 4: Put It All Together</div>
+                    <p style="color: var(--text-secondary); margin: 0;">See automation in action with real leads</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-title">
+                    <span class="step-number">1</span>
+                    Create a Real Lead
+                </div>
+                <div class="step-description">
+                    Go to the Leads page and create a new lead. Leave the BDE field empty to test auto-assignment.
+                </div>
+                <a href="leads.html" class="action-button" target="_blank">
+                    <i class="fas fa-external-link-alt"></i> Open Leads Page
+                </a>
+            </div>
+
+            <div class="step">
+                <div class="step-title">
+                    <span class="step-number">2</span>
+                    Watch Automation Work
+                </div>
+                <div class="step-description">
+                    After creating the lead, observe:
+                    <ul style="margin-top: 10px;">
+                        <li>✅ Lead gets auto-assigned to a BDE (if enabled)</li>
+                        <li>✅ Lead score is calculated automatically</li>
+                        <li>✅ Welcome email is queued (check notifications)</li>
+                        <li>✅ Follow-up reminder is set</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-title">
+                    <span class="step-number">3</span>
+                    Check the Dashboard
+                </div>
+                <div class="step-description">
+                    Go to the Dashboard to see your new lead reflected in the KPIs and charts.
+                </div>
+                <a href="index.html" class="action-button secondary" target="_blank">
+                    <i class="fas fa-external-link-alt"></i> Open Dashboard
+                </a>
+            </div>
+
+            <div class="step">
+                <div class="step-title">
+                    <span class="step-number">4</span>
+                    View in Pipeline
+                </div>
+                <div class="step-description">
+                    Check the Pipeline page to see your lead in the visual sales pipeline with its temperature indicator.
+                </div>
+                <a href="pipeline.html" class="action-button secondary" target="_blank">
+                    <i class="fas fa-external-link-alt"></i> Open Pipeline
+                </a>
+            </div>
+
+            <div class="step">
+                <div class="step-title">
+                    <span class="step-number">5</span>
+                    Monitor Automation Status
+                </div>
+                <div class="step-description">
+                    Return to the Automation page to see active workflows and execution statistics.
+                </div>
+            </div>
+
+            <ul class="checklist">
+                <li onclick="toggleCheck(this)">Created a new lead</li>
+                <li onclick="toggleCheck(this)">Verified auto-assignment worked</li>
+                <li onclick="toggleCheck(this)">Checked lead score</li>
+                <li onclick="toggleCheck(this)">Viewed lead in dashboard</li>
+                <li onclick="toggleCheck(this)">Viewed lead in pipeline</li>
+                <li onclick="toggleCheck(this)">Monitored automation status</li>
+            </ul>
+        </div>
+
+        <!-- Section 5: Advanced Features -->
+        <div class="section">
+            <div class="section-header">
+                <i class="fas fa-star section-icon"></i>
+                <div>
+                    <div class="section-title">Part 5: Advanced Features</div>
+                    <p style="color: var(--text-secondary); margin: 0;">Take your automation to the next level</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-title">
+                    <span class="step-number">1</span>
+                    Create a Custom Workflow
+                </div>
+                <div class="step-description">
+                    On the Automation page, click "Create Workflow". Try creating a workflow that sends a notification when a lead reaches "Qualified" status.
+                </div>
+                <div class="tip-box">
+                    <strong>💡 Example Workflow:</strong><br>
+                    <strong>Trigger:</strong> Lead Status Changes to "Qualified"<br>
+                    <strong>Action:</strong> Send Notification to Manager<br>
+                    <strong>Result:</strong> Manager gets alerted about hot leads instantly
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-title">
+                    <span class="step-number">2</span>
+                    Import Bulk Leads
+                </div>
+                <div class="step-description">
+                    Go to Leads page, download the Excel template, fill it with multiple leads, and import. Watch automation handle all of them!
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-title">
+                    <span class="step-number">3</span>
+                    Monitor Performance
+                </div>
+                <div class="step-description">
+                    Use the Test Automation page's Performance Test to benchmark your system with bulk data.
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-title">
+                    <span class="step-number">4</span>
+                    Generate Reports
+                </div>
+                <div class="step-description">
+                    Go to Reports page and generate analytics to see how automation is improving your metrics.
+                </div>
+                <a href="reports.html" class="action-button secondary" target="_blank">
+                    <i class="fas fa-external-link-alt"></i> Open Reports
+                </a>
+            </div>
+
+            <ul class="checklist">
+                <li onclick="toggleCheck(this)">Created a custom workflow</li>
+                <li onclick="toggleCheck(this)">Imported bulk leads</li>
+                <li onclick="toggleCheck(this)">Ran performance tests</li>
+                <li onclick="toggleCheck(this)">Generated reports</li>
+            </ul>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="section">
+            <div class="section-title" style="margin-bottom: 20px;">
+                <i class="fas fa-link"></i> Quick Access Links
+            </div>
+            <div class="quick-links">
+                <a href="automation.html" class="quick-link" target="_blank">
+                    <i class="fas fa-robot"></i>
+                    <div>Automation</div>
+                </a>
+                <a href="test-automation.html" class="quick-link" target="_blank">
+                    <i class="fas fa-vial"></i>
+                    <div>Testing Suite</div>
+                </a>
+                <a href="email-templates.html" class="quick-link" target="_blank">
+                    <i class="fas fa-envelope"></i>
+                    <div>Email Templates</div>
+                </a>
+                <a href="leads.html" class="quick-link" target="_blank">
+                    <i class="fas fa-users"></i>
+                    <div>Leads</div>
+                </a>
+                <a href="pipeline.html" class="quick-link" target="_blank">
+                    <i class="fas fa-stream"></i>
+                    <div>Pipeline</div>
+                </a>
+                <a href="index.html" class="quick-link" target="_blank">
+                    <i class="fas fa-home"></i>
+                    <div>Dashboard</div>
+                </a>
+            </div>
+        </div>
+
+        <!-- Completion -->
+        <div class="section" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none;">
+            <div style="text-align: center;">
+                <i class="fas fa-trophy" style="font-size: 64px; margin-bottom: 20px;"></i>
+                <h2>🎉 Congratulations!</h2>
+                <p style="font-size: 18px; margin: 20px 0;">
+                    You've completed the hands-on tutorial! Your CRM is now fully automated and ready to supercharge your sales process.
+                </p>
+                <div style="margin-top: 30px;">
+                    <a href="index.html" class="action-button success" style="background: white; color: #667eea;">
+                        <i class="fas fa-rocket"></i> Start Using Your CRM
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleCheck(element) {
+            element.classList.toggle('completed');
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const allItems = document.querySelectorAll('.checklist li');
+            const completedItems = document.querySelectorAll('.checklist li.completed');
+            const percentage = Math.round((completedItems.length / allItems.length) * 100);
+            
+            const progressBar = document.getElementById('progressBar');
+            progressBar.style.width = percentage + '%';
+            progressBar.textContent = percentage + '%';
+        }
+
+        // Initialize progress
+        updateProgress();
+    </script>
+</body>
+</html>

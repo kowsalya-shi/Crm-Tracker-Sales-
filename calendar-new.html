@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendar - CRM Tracker</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.css' rel='stylesheet' />
+    <style>
+        .fc {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .fc-toolbar-title {
+            font-size: 24px !important;
+            font-weight: 600 !important;
+        }
+        .fc-button {
+            background: #4f46e5 !important;
+            border: none !important;
+            border-radius: 6px !important;
+            padding: 8px 16px !important;
+        }
+        .fc-button:hover {
+            background: #4338ca !important;
+        }
+        .fc-daygrid-day-number {
+            font-size: 16px;
+            padding: 8px;
+        }
+        .fc-day-today {
+            background: rgba(79, 70, 229, 0.1) !important;
+        }
+        .fc-event {
+            background: #4f46e5;
+            border: none;
+            border-radius: 4px;
+            padding: 2px 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar" id="sidebar">
+            <div class="logo">
+                <i class="fas fa-chart-line"></i>
+                <h2>CRM Tracker</h2>
+            </div>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item"><i class="fas fa-home"></i> Dashboard</a>
+                <a href="leads.html" class="nav-item"><i class="fas fa-users"></i> Leads</a>
+                <a href="customers.html" class="nav-item"><i class="fas fa-user-tie"></i> Customers</a>
+                <a href="tasks.html" class="nav-item"><i class="fas fa-tasks"></i> Tasks</a>
+                <a href="deals.html" class="nav-item"><i class="fas fa-handshake"></i> Deals</a>
+                <a href="calendar-new.html" class="nav-item active"><i class="fas fa-calendar"></i> Calendar</a>
+                <a href="reports.html" class="nav-item"><i class="fas fa-chart-bar"></i> Reports</a>
+                <a href="settings.html" class="nav-item"><i class="fas fa-cog"></i> Settings</a>
+            </nav>
+            <div class="user-profile">
+                <img src="https://via.placeholder.com/40" alt="User">
+                <div class="user-info">
+                    <span class="user-name" id="userName">Admin User</span>
+                    <span class="user-role" id="userRole">Administrator</span>
+                </div>
+                <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i></button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <button class="menu-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+                <h1>Calendar</h1>
+                <div class="header-actions">
+                    <button class="btn-primary" onclick="addEvent()">
+                        <i class="fas fa-plus"></i> Add Event
+                    </button>
+                </div>
+            </header>
+
+            <div class="content">
+                <div id='calendar'></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Event Modal -->
+    <div id="eventModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add Event</h2>
+                <button class="close-btn" onclick="closeEventModal()">&times;</button>
+            </div>
+            <form id="eventForm">
+                <div class="form-group">
+                    <label>Event Title *</label>
+                    <input type="text" id="eventTitle" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Start Date *</label>
+                        <input type="date" id="eventStart" required>
+                    </div>
+                    <div class="form-group">
+                        <label>End Date</label>
+                        <input type="date" id="eventEnd">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="eventDescription" rows="3"></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeEventModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Add Event</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.js'></script>
+    <script src="js/auth.js"></script>
+    <script>
+        checkAuth();
+
+        let calendar;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            var calendarEl = document.getElementById('calendar');
+            
+            calendar = new FullCalendar.Calendar(calendarEl, {
+                initialView: 'dayGridMonth',
+                headerToolbar: {
+                    left: 'prev,next today',
+                    center: 'title',
+                    right: 'dayGridMonth,timeGridWeek,timeGridDay'
+                },
+                editable: true,
+                selectable: true,
+                selectMirror: true,
+                dayMaxEvents: true,
+                events: loadEvents(),
+                dateClick: function(info) {
+                    document.getElementById('eventStart').value = info.dateStr;
+                    addEvent();
+                },
+                eventClick: function(info) {
+                    if (confirm('Delete event "' + info.event.title + '"?')) {
+                        info.event.remove();
+                        saveEvents();
+                    }
+                }
+            });
+            
+            calendar.render();
+        });
+
+        function loadEvents() {
+            const events = JSON.parse(localStorage.getItem('calendarEvents') || '[]');
+            // Add some demo events if empty
+            if (events.length === 0) {
+                return [
+                    {
+                        title: 'Team Meeting',
+                        start: new Date().toISOString().split('T')[0],
+                        color: '#4f46e5'
+                    },
+                    {
+                        title: 'Client Call',
+                        start: new Date(Date.now() + 2*24*60*60*1000).toISOString().split('T')[0],
+                        color: '#10b981'
+                    },
+                    {
+                        title: 'Project Deadline',
+                        start: new Date(Date.now() + 7*24*60*60*1000).toISOString().split('T')[0],
+                        color: '#ef4444'
+                    }
+                ];
+            }
+            return events;
+        }
+
+        function saveEvents() {
+            const events = calendar.getEvents().map(event => ({
+                title: event.title,
+                start: event.startStr,
+                end: event.endStr,
+                color: event.backgroundColor
+            }));
+            localStorage.setItem('calendarEvents', JSON.stringify(events));
+        }
+
+        function addEvent() {
+            document.getElementById('eventModal').classList.add('active');
+        }
+
+        function closeEventModal() {
+            document.getElementById('eventModal').classList.remove('active');
+            document.getElementById('eventForm').reset();
+        }
+
+        document.getElementById('eventForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const title = document.getElementById('eventTitle').value;
+            const start = document.getElementById('eventStart').value;
+            const end = document.getElementById('eventEnd').value || start;
+            
+            calendar.addEvent({
+                title: title,
+                start: start,
+                end: end,
+                color: '#4f46e5'
+            });
+            
+            saveEvents();
+            closeEventModal();
+            alert('Event added successfully!');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple User Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #0f172a;
+            color: #f1f5f9;
+        }
+        .card {
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+        h1 { color: #3b82f6; }
+        button {
+            background: #1e40af;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 10px 5px;
+            font-size: 16px;
+        }
+        button:hover { background: #1e3a8a; }
+        .output {
+            background: #0f172a;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 15px 0;
+            font-family: monospace;
+            font-size: 13px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        th, td {
+            border: 1px solid #334155;
+            padding: 10px;
+            text-align: left;
+        }
+        th {
+            background: #334155;
+            color: #3b82f6;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            background: #334155;
+            border: 1px solid #475569;
+            border-radius: 6px;
+            color: #f1f5f9;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>👤 Simple User Test</h1>
+        <p>Direct test of user creation and display</p>
+    </div>
+
+    <div class="card">
+        <h2>Step 1: View Current Users</h2>
+        <button onclick="viewUsers()">View Users</button>
+        <div id="userList"></div>
+    </div>
+
+    <div class="card">
+        <h2>Step 2: Add a User</h2>
+        <input type="text" id="name" placeholder="Name" value="Test User">
+        <input type="email" id="email" placeholder="Email" value="test@example.com">
+        <input type="password" id="password" placeholder="Password" value="test123">
+        <select id="role" style="width: 100%; padding: 10px; margin: 5px 0; background: #334155; border: 1px solid #475569; border-radius: 6px; color: #f1f5f9;">
+            <option value="Admin">Admin</option>
+            <option value="Manager">Manager</option>
+            <option value="Sales Executive">Sales Executive</option>
+        </select>
+        <button onclick="addUser()">Add User</button>
+        <div id="addOutput" class="output"></div>
+    </div>
+
+    <div class="card">
+        <h2>Step 3: Verify</h2>
+        <button onclick="verifyUser()">Check if User Was Saved</button>
+        <div id="verifyOutput" class="output"></div>
+    </div>
+
+    <div class="card">
+        <h2>Quick Actions</h2>
+        <button onclick="initUsers()">Initialize Default Users</button>
+        <button onclick="clearUsers()">Clear All Users</button>
+        <button onclick="location.reload()">Reload Page</button>
+    </div>
+
+    <div class="card">
+        <a href="settings.html" style="color: #3b82f6;">← Back to Settings</a>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script>
+        async function viewUsers() {
+            const output = document.getElementById('userList');
+            output.innerHTML = '<p style="color: #3b82f6;">Loading...</p>';
+            
+            try {
+                const users = await api.getUsers();
+                
+                if (users.length === 0) {
+                    output.innerHTML = '<p style="color: #f59e0b;">No users found. Click "Initialize Default Users" below.</p>';
+                    return;
+                }
+                
+                let html = '<table>';
+                html += '<tr><th>#</th><th>Name</th><th>Email</th><th>Role</th><th>ID</th></tr>';
+                
+                users.forEach((user, index) => {
+                    html += `<tr>
+                        <td>${index + 1}</td>
+                        <td>${user.name}</td>
+                        <td>${user.email}</td>
+                        <td>${user.role}</td>
+                        <td>${user.id}</td>
+                    </tr>`;
+                });
+                
+                html += '</table>';
+                html += `<p style="color: #10b981;">Total: ${users.length} users</p>`;
+                
+                output.innerHTML = html;
+            } catch (error) {
+                output.innerHTML = `<p style="color: #ef4444;">Error: ${error.message}</p>`;
+            }
+        }
+
+        async function addUser() {
+            const output = document.getElementById('addOutput');
+            output.innerHTML = '';
+            
+            const userData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                password: document.getElementById('password').value,
+                role: document.getElementById('role').value,
+                status: 'Active'
+            };
+            
+            output.innerHTML += `<div style="color: #3b82f6;">Creating user: ${userData.name}</div>`;
+            
+            try {
+                const result = await api.createUser(userData);
+                output.innerHTML += `<div style="color: #10b981;">✅ User created! ID: ${result.id}</div>`;
+                output.innerHTML += `<div style="color: #10b981;">Result: ${JSON.stringify(result, null, 2)}</div>`;
+                
+                // Auto-refresh user list
+                setTimeout(() => viewUsers(), 500);
+            } catch (error) {
+                output.innerHTML += `<div style="color: #ef4444;">❌ Error: ${error.message}</div>`;
+            }
+        }
+
+        function verifyUser() {
+            const output = document.getElementById('verifyOutput');
+            output.innerHTML = '';
+            
+            const email = document.getElementById('email').value;
+            
+            // Check localStorage directly
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            output.innerHTML += `<div style="color: #3b82f6;">Users in localStorage: ${users.length}</div>`;
+            
+            const found = users.find(u => u.email === email);
+            
+            if (found) {
+                output.innerHTML += `<div style="color: #10b981;">✅ User found in localStorage!</div>`;
+                output.innerHTML += `<pre style="color: #10b981;">${JSON.stringify(found, null, 2)}</pre>`;
+            } else {
+                output.innerHTML += `<div style="color: #ef4444;">❌ User NOT found in localStorage</div>`;
+                output.innerHTML += `<div style="color: #f59e0b;">All users:</div>`;
+                output.innerHTML += `<pre style="color: #f59e0b;">${JSON.stringify(users, null, 2)}</pre>`;
+            }
+        }
+
+        function initUsers() {
+            const defaultUsers = [
+                { id: 1, companyId: null, name: 'Super Admin', email: 'superadmin@crm.com', password: 'super123', role: 'Super Admin', status: 'Active' },
+                { id: 2, companyId: 1, name: 'Admin User', email: 'admin@crm.com', password: 'admin123', role: 'Admin', status: 'Active' },
+                { id: 3, companyId: 1, name: 'Manager User', email: 'manager@crm.com', password: 'manager123', role: 'Manager', status: 'Active' },
+                { id: 4, companyId: 1, name: 'Sales Rep 1', email: 'sales@crm.com', password: 'sales123', role: 'Sales Executive', status: 'Active' }
+            ];
+            
+            localStorage.setItem('users', JSON.stringify(defaultUsers));
+            alert('✅ Default users initialized! Reloading...');
+            location.reload();
+        }
+
+        function clearUsers() {
+            if (!confirm('Clear all users?')) return;
+            localStorage.setItem('users', '[]');
+            alert('✅ Users cleared! Reloading...');
+            location.reload();
+        }
+
+        // Auto-load on page load
+        window.addEventListener('load', () => {
+            viewUsers();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏠 CRM Tracker - Start Here</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .hero {
+            background: white;
+            padding: 60px 40px;
+            border-radius: 20px 20px 0 0;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        .hero h1 {
+            font-size: 56px;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .hero p {
+            font-size: 24px;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .hero-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+        
+        .hero-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
+        }
+        
+        .hero-btn.success {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        }
+        
+        .hero-btn.warning {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        
+        .content {
+            background: white;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        .section {
+            margin: 40px 0;
+        }
+        
+        .section h2 {
+            color: #667eea;
+            font-size: 36px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .card-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+        
+        .card h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .card p {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #666;
+        }
+        
+        .footer {
+            background: white;
+            padding: 40px;
+            border-radius: 0 0 20px 20px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        .status-banner {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .status-banner h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hero">
+            <h1>🏠 CRM Tracker</h1>
+            <p>Your Complete Customer Relationship Management System</p>
+            
+            <div class="status-banner">
+                <h3>✅ All Systems Operational!</h3>
+                <p>Orders issue fixed • All features working • Ready to use</p>
+            </div>
+            
+            <div class="hero-buttons">
+                <a href="login.html" class="hero-btn success">
+                    🚀 Launch CRM System
+                </a>
+                <a href="FIX_ORDERS_NOW.html" class="hero-btn warning">
+                    🔧 Fix Orders Issue
+                </a>
+                <a href="SYSTEM_STATUS_CHECK.html" class="hero-btn">
+                    🔍 System Health Check
+                </a>
+            </div>
+        </div>
+        
+        <div class="content">
+            <!-- Main Features -->
+            <div class="section">
+                <h2>📊 Main Features</h2>
+                <div class="cards">
+                    <a href="index.html" class="card">
+                        <div class="card-icon">📈</div>
+                        <h3>Dashboard</h3>
+                        <p>Overview of all activities, statistics, and quick actions</p>
+                    </a>
+                    
+                    <a href="pipeline.html" class="card">
+                        <div class="card-icon">🎯</div>
+                        <h3>Sales Pipeline</h3>
+                        <p>Visual pipeline with drag-and-drop, compact design, priority filters</p>
+                    </a>
+                    
+                    <a href="leads.html" class="card">
+                        <div class="card-icon">👥</div>
+                        <h3>Leads Management</h3>
+                        <p>Create, manage leads with pagination, Excel import/export</p>
+                    </a>
+                    
+                    <a href="products.html" class="card">
+                        <div class="card-icon">📦</div>
+                        <h3>Product Master (NEW!)</h3>
+                        <p>Manage products with Excel import/export, stock tracking, categories</p>
+                    </a>
+                    
+                    <a href="rfq-management.html" class="card">
+                        <div class="card-icon">📋</div>
+                        <h3>RFQ & Quotations</h3>
+                        <p>Complete RFQ workflow from request to quotation approval</p>
+                    </a>
+                    
+                    <a href="orders.html" class="card">
+                        <div class="card-icon">🛒</div>
+                        <h3>Orders (FIXED!)</h3>
+                        <p>Order management with status tracking and payment integration</p>
+                    </a>
+                    
+                    <a href="payments.html" class="card">
+                        <div class="card-icon">💰</div>
+                        <h3>Payments</h3>
+                        <p>Track payments, revenue, overdue alerts, payment history</p>
+                    </a>
+                    
+                    <a href="calendar.html" class="card">
+                        <div class="card-icon">📅</div>
+                        <h3>Calendar</h3>
+                        <p>Split layout with calendar and today's tasks side-by-side</p>
+                    </a>
+                    
+                    <a href="automation.html" class="card">
+                        <div class="card-icon">🤖</div>
+                        <h3>Automation</h3>
+                        <p>AI email automation, workflow automation, task automation</p>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Troubleshooting Tools -->
+            <div class="section">
+                <h2>🔧 Troubleshooting Tools</h2>
+                <div class="cards">
+                    <a href="FIX_ORDERS_NOW.html" class="card">
+                        <div class="card-icon">⚡</div>
+                        <h3>Quick Fix</h3>
+                        <p>One-click solution to fix orders not showing issue</p>
+                    </a>
+                    
+                    <a href="clear-cache.html" class="card">
+                        <div class="card-icon">🧹</div>
+                        <h3>Cache Clear Tool</h3>
+                        <p>Step-by-step cache clearing and troubleshooting</p>
+                    </a>
+                    
+                    <a href="debug-orders.html" class="card">
+                        <div class="card-icon">🔍</div>
+                        <h3>Debug Orders</h3>
+                        <p>Inspect orders data, create test orders, debug issues</p>
+                    </a>
+                    
+                    <a href="SYSTEM_STATUS_CHECK.html" class="card">
+                        <div class="card-icon">📊</div>
+                        <h3>System Check</h3>
+                        <p>Complete health check of all CRM components</p>
+                    </a>
+                    
+                    <a href="🎯_ORDERS_SOLUTION.html" class="card">
+                        <div class="card-icon">🎯</div>
+                        <h3>Solution Center</h3>
+                        <p>Visual guide with all solutions and documentation</p>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Documentation -->
+            <div class="section">
+                <h2>📚 Documentation</h2>
+                <div class="cards">
+                    <a href="🎉_COMPLETE_SOLUTION_SUMMARY.md" class="card">
+                        <div class="card-icon">🎉</div>
+                        <h3>Complete Summary</h3>
+                        <p>Full overview of all features, fixes, and how to use</p>
+                    </a>
+                    
+                    <a href="✅_START_HERE_ORDERS_FIX.md" class="card">
+                        <div class="card-icon">✅</div>
+                        <h3>Quick Start Guide</h3>
+                        <p>30-second fix guide for orders issue</p>
+                    </a>
+                    
+                    <a href="ORDERS_FIX_GUIDE.md" class="card">
+                        <div class="card-icon">📖</div>
+                        <h3>Complete Guide</h3>
+                        <p>Detailed troubleshooting and technical documentation</p>
+                    </a>
+                    
+                    <a href="🛒_ORDERS_FIXED.md" class="card">
+                        <div class="card-icon">🛒</div>
+                        <h3>Technical Details</h3>
+                        <p>What was fixed, file versions, implementation details</p>
+                    </a>
+                    
+                    <a href="PRODUCT_MASTER_QUICK_START.html" class="card">
+                        <div class="card-icon">📦</div>
+                        <h3>Product Master Guide</h3>
+                        <p>Complete guide for product management and Excel integration</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <h2 style="color: #333; margin-bottom: 20px;">🚀 Ready to Start?</h2>
+            <p style="font-size: 18px; color: #666; margin-bottom: 30px;">
+                Your CRM system is fully functional and ready to use!
+            </p>
+            <a href="login.html" class="hero-btn success" style="margin: 10px;">
+                Launch CRM System
+            </a>
+            <p style="margin-top: 30px; color: #999;">
+                CRM Tracker v2.2 • All Systems Operational • Last Updated: 2024
+            </p>
+        </div>
+    </div>
+</body>
+</html>

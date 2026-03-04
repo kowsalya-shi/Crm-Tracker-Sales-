@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify RFQ Fix</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .button {
+            background: #4CAF50;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+        }
+        .button:hover {
+            background: #45a049;
+        }
+        .button.danger {
+            background: #f44336;
+        }
+        .button.danger:hover {
+            background: #da190b;
+        }
+        .button.info {
+            background: #2196F3;
+        }
+        .button.info:hover {
+            background: #0b7dda;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-left: 4px solid #4CAF50;
+            border-radius: 4px;
+        }
+        .error {
+            border-left-color: #f44336;
+            background: #ffebee;
+        }
+        pre {
+            background: #263238;
+            color: #aed581;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+        .step {
+            margin: 20px 0;
+            padding: 15px;
+            background: #e3f2fd;
+            border-radius: 5px;
+        }
+        .step h3 {
+            margin-top: 0;
+            color: #1976d2;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 RFQ Fix Verification Tool</h1>
+        
+        <div class="step">
+            <h3>Step 1: Check Current RFQs</h3>
+            <button class="button info" onclick="checkRFQs()">Check RFQs in Storage</button>
+            <div id="checkResult"></div>
+        </div>
+        
+        <div class="step">
+            <h3>Step 2: Clear Old Data (Optional)</h3>
+            <button class="button danger" onclick="clearRFQs()">Clear All RFQs</button>
+            <p style="color: #666; font-size: 14px;">⚠️ This will delete all existing RFQs</p>
+        </div>
+        
+        <div class="step">
+            <h3>Step 3: Test Auto-Generate</h3>
+            <button class="button" onclick="testAutoGenerate()">Simulate Auto-Generate RFQ</button>
+            <div id="testResult"></div>
+        </div>
+        
+        <div class="step">
+            <h3>Step 4: Verify Format</h3>
+            <button class="button info" onclick="verifyFormat()">Verify RFQ Format</button>
+            <div id="verifyResult"></div>
+        </div>
+        
+        <div class="step">
+            <h3>Step 5: Go to Pages</h3>
+            <button class="button" onclick="window.location.href='email-automation.html'">
+                📧 AI Email Automation
+            </button>
+            <button class="button" onclick="window.location.href='rfq-management.html'">
+                📋 RFQ Management
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function checkRFQs() {
+            const rfqs = JSON.parse(localStorage.getItem('rfqs') || '[]');
+            const result = document.getElementById('checkResult');
+            
+            if (rfqs.length === 0) {
+                result.innerHTML = '<div class="result">No RFQs found in storage</div>';
+            } else {
+                result.innerHTML = `
+                    <div class="result">
+                        <strong>Found ${rfqs.length} RFQ(s)</strong>
+                        <pre>${JSON.stringify(rfqs, null, 2)}</pre>
+                    </div>
+                `;
+            }
+        }
+        
+        function clearRFQs() {
+            if (confirm('Are you sure you want to clear all RFQs?')) {
+                localStorage.removeItem('rfqs');
+                alert('✅ All RFQs cleared!');
+                checkRFQs();
+            }
+        }
+        
+        function testAutoGenerate() {
+            // Simulate the email data
+            const email = {
+                subject: 'Test RFQ Request',
+                aiExtracted: {
+                    companyName: 'Test Company Inc',
+                    contactName: 'John Doe',
+                    email: 'john@testcompany.com',
+                    phone: '+1-555-0123',
+                    requirements: 'Software licenses and support',
+                    quantity: '10 licenses',
+                    deadline: '2024-03-31',
+                    estimatedBudget: '$50,000',
+                    priority: 'High',
+                    erp: 'SAP'
+                }
+            };
+            
+            // Generate RFQ Number
+            const rfqNumber = `RFQ-${new Date().getFullYear()}-${String(Date.now()).slice(-3)}`;
+            
+            // Parse budget
+            const budgetStr = email.aiExtracted.estimatedBudget.replace(/[^0-9]/g, '');
+            const estimatedAmount = parseInt(budgetStr) || 50000;
+            
+            // Create RFQ in correct format
+            const rfq = {
+                id: Date.now(),
+                rfqNumber: rfqNumber,
+                customer: email.aiExtracted.companyName,
+                customerId: Date.now(),
+                contactPerson: email.aiExtracted.contactName,
+                email: email.aiExtracted.email,
+                phone: email.aiExtracted.phone,
+                requestDate: new Date().toISOString().split('T')[0],
+                requiredByDate: email.aiExtracted.deadline,
+                description: email.aiExtracted.requirements,
+                status: 'Draft',
+                priority: email.aiExtracted.priority,
+                items: [
+                    {
+                        id: 1,
+                        description: email.aiExtracted.requirements,
+                        quantity: 1,
+                        unitPrice: estimatedAmount,
+                        total: estimatedAmount
+                    }
+                ],
+                subtotal: estimatedAmount,
+                taxRate: 0,
+                taxAmount: 0,
+                totalAmount: estimatedAmount,
+                notes: `Auto-generated from email: ${email.subject}\nSource: AI Email Automation`,
+                created: new Date().toISOString(),
+                source: 'AI Email Automation'
+            };
+            
+            // Save to localStorage
+            const rfqs = JSON.parse(localStorage.getItem('rfqs') || '[]');
+            rfqs.push(rfq);
+            localStorage.setItem('rfqs', JSON.stringify(rfqs));
+            
+            const result = document.getElementById('testResult');
+            result.innerHTML = `
+                <div class="result">
+                    <strong>✅ Test RFQ Created!</strong>
+                    <p>RFQ Number: ${rfqNumber}</p>
+                    <p>Customer: ${email.aiExtracted.companyName}</p>
+                    <p>Amount: $${estimatedAmount.toLocaleString()}</p>
+                    <pre>${JSON.stringify(rfq, null, 2)}</pre>
+                </div>
+            `;
+        }
+        
+        function verifyFormat() {
+            const rfqs = JSON.parse(localStorage.getItem('rfqs') || '[]');
+            const result = document.getElementById('verifyResult');
+            
+            if (rfqs.length === 0) {
+                result.innerHTML = '<div class="result error">No RFQs to verify. Create one first!</div>';
+                return;
+            }
+            
+            const lastRFQ = rfqs[rfqs.length - 1];
+            const requiredFields = [
+                'id', 'rfqNumber', 'customer', 'customerId', 'requestDate',
+                'requiredByDate', 'description', 'status', 'items',
+                'subtotal', 'totalAmount'
+            ];
+            
+            const missingFields = requiredFields.filter(field => !lastRFQ.hasOwnProperty(field));
+            const hasItems = Array.isArray(lastRFQ.items) && lastRFQ.items.length > 0;
+            
+            if (missingFields.length === 0 && hasItems) {
+                result.innerHTML = `
+                    <div class="result">
+                        <strong>✅ Format is CORRECT!</strong>
+                        <p>All required fields present</p>
+                        <p>Items array: ${lastRFQ.items.length} item(s)</p>
+                        <p>Status: ${lastRFQ.status}</p>
+                        <p>Total Amount: $${lastRFQ.totalAmount.toLocaleString()}</p>
+                    </div>
+                `;
+            } else {
+                result.innerHTML = `
+                    <div class="result error">
+                        <strong>❌ Format Issues Found</strong>
+                        ${missingFields.length > 0 ? `<p>Missing fields: ${missingFields.join(', ')}</p>` : ''}
+                        ${!hasItems ? '<p>Items array is missing or empty</p>' : ''}
+                    </div>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>

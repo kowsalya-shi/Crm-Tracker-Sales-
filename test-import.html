@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Import - CRM Tracker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #0f172a;
+            color: #f1f5f9;
+        }
+        .card {
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+        h1 {
+            color: #3b82f6;
+        }
+        button {
+            background: #1e40af;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 5px;
+            font-size: 14px;
+        }
+        button:hover {
+            background: #1e3a8a;
+        }
+        button.danger {
+            background: #dc2626;
+        }
+        button.danger:hover {
+            background: #b91c1c;
+        }
+        pre {
+            background: #0f172a;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .success {
+            color: #10b981;
+            font-weight: bold;
+        }
+        .error {
+            color: #ef4444;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>🔧 Import Troubleshooting Tool</h1>
+        <p>Use this page to debug Excel import issues</p>
+    </div>
+
+    <div class="card">
+        <h2>Step 1: View Current Leads Data</h2>
+        <button onclick="viewLeads()">View All Leads in Storage</button>
+        <button onclick="countLeads()">Count Leads</button>
+        <div id="leadsOutput"></div>
+    </div>
+
+    <div class="card">
+        <h2>Step 2: Clear Data (if needed)</h2>
+        <p style="color: #f59e0b;">⚠️ Warning: This will delete all leads from storage!</p>
+        <button class="danger" onclick="clearLeads()">Clear All Leads</button>
+        <button class="danger" onclick="clearAllData()">Clear All CRM Data</button>
+        <div id="clearOutput"></div>
+    </div>
+
+    <div class="card">
+        <h2>Step 3: Test Import</h2>
+        <p>Import your Excel file and see what data is being read:</p>
+        <input type="file" id="testImport" accept=".xlsx,.xls">
+        <button onclick="testImportFile()">Test Import (Don't Save)</button>
+        <div id="importOutput"></div>
+    </div>
+
+    <div class="card">
+        <h2>Step 4: Go Back</h2>
+        <a href="leads.html" style="color: #3b82f6;">← Back to Leads Page</a>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script>
+        function viewLeads() {
+            const leads = JSON.parse(localStorage.getItem('leads') || '[]');
+            const output = document.getElementById('leadsOutput');
+            output.innerHTML = '<h3>Current Leads:</h3><pre>' + JSON.stringify(leads, null, 2) + '</pre>';
+        }
+
+        function countLeads() {
+            const leads = JSON.parse(localStorage.getItem('leads') || '[]');
+            const output = document.getElementById('leadsOutput');
+            output.innerHTML = '<p class="success">Total Leads: ' + leads.length + '</p>';
+        }
+
+        function clearLeads() {
+            if (confirm('Are you sure you want to delete all leads?')) {
+                localStorage.setItem('leads', '[]');
+                document.getElementById('clearOutput').innerHTML = '<p class="success">✓ All leads cleared!</p>';
+            }
+        }
+
+        function clearAllData() {
+            if (confirm('Are you sure you want to delete ALL CRM data (leads, customers, tasks, deals)?')) {
+                localStorage.clear();
+                document.getElementById('clearOutput').innerHTML = '<p class="success">✓ All data cleared!</p>';
+            }
+        }
+
+        function testImportFile() {
+            const fileInput = document.getElementById('testImport');
+            const file = fileInput.files[0];
+            
+            if (!file) {
+                alert('Please select a file first');
+                return;
+            }
+
+            const reader = new FileReader();
+            
+            reader.onload = function(e) {
+                try {
+                    const data = new Uint8Array(e.target.result);
+                    const workbook = XLSX.read(data, { type: 'array' });
+                    
+                    const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+                    const jsonData = XLSX.utils.sheet_to_json(firstSheet);
+                    
+                    const output = document.getElementById('importOutput');
+                    
+                    if (jsonData.length === 0) {
+                        output.innerHTML = '<p class="error">❌ No data found in Excel file</p>';
+                        return;
+                    }
+                    
+                    output.innerHTML = '<h3 class="success">✓ Excel file read successfully!</h3>' +
+                        '<p>Rows found: ' + jsonData.length + '</p>' +
+                        '<h4>Column Names Found:</h4>' +
+                        '<pre>' + JSON.stringify(Object.keys(jsonData[0]), null, 2) + '</pre>' +
+                        '<h4>First Row Data:</h4>' +
+                        '<pre>' + JSON.stringify(jsonData[0], null, 2) + '</pre>' +
+                        '<h4>All Data:</h4>' +
+                        '<pre>' + JSON.stringify(jsonData, null, 2) + '</pre>';
+                    
+                } catch (error) {
+                    document.getElementById('importOutput').innerHTML = 
+                        '<p class="error">❌ Error: ' + error.message + '</p>';
+                }
+            };
+            
+            reader.readAsArrayBuffer(file);
+        }
+    </script>
+</body>
+</html>

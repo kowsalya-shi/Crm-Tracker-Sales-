@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generate Sample Excel - CRM Tracker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #0f172a;
+            color: #f1f5f9;
+        }
+        .card {
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+        h1 {
+            color: #3b82f6;
+            margin-bottom: 10px;
+        }
+        button {
+            background: #1e40af;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 10px 5px;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        button:hover {
+            background: #1e3a8a;
+        }
+        .success {
+            color: #10b981;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            font-size: 12px;
+        }
+        th, td {
+            border: 1px solid #334155;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background: #334155;
+            color: #f1f5f9;
+        }
+        .info {
+            background: #1e3a8a;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 15px 0;
+        }
+        a {
+            color: #3b82f6;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>📊 Generate Sample Excel Files</h1>
+        <p>Click the buttons below to download sample Excel files with demo data that you can import into the CRM.</p>
+    </div>
+
+    <div class="card">
+        <h2>Option 1: Small Sample (5 Leads)</h2>
+        <p>Perfect for testing - includes 5 sample leads with all fields filled</p>
+        <button onclick="generateSmallSample()">
+            <i class="fas fa-download"></i> Download Small Sample (5 Leads)
+        </button>
+        <div id="smallOutput"></div>
+    </div>
+
+    <div class="card">
+        <h2>Option 2: Large Sample (50 Leads)</h2>
+        <p>For bulk import testing - includes 50 sample leads</p>
+        <button onclick="generateLargeSample()">
+            <i class="fas fa-download"></i> Download Large Sample (50 Leads)
+        </button>
+        <div id="largeOutput"></div>
+    </div>
+
+    <div class="card">
+        <h2>Option 3: Template Only</h2>
+        <p>Empty template with just column headers and one example row</p>
+        <button onclick="generateTemplate()">
+            <i class="fas fa-download"></i> Download Empty Template
+        </button>
+        <div id="templateOutput"></div>
+    </div>
+
+    <div class="info">
+        <h3>📝 What's Included:</h3>
+        <p>All sample files include these fields:</p>
+        <ul style="columns: 2; margin-top: 10px;">
+            <li>Company Name</li>
+            <li>Contact Name</li>
+            <li>Email</li>
+            <li>Mobile No</li>
+            <li>Website</li>
+            <li>Industry</li>
+            <li>Location</li>
+            <li>Country</li>
+            <li>Lead Status</li>
+            <li>Lead Source</li>
+            <li>BDE</li>
+            <li>And 30+ more fields...</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>How to Use:</h2>
+        <ol>
+            <li>Click one of the download buttons above</li>
+            <li>Excel file will download automatically</li>
+            <li>Open the file to see the sample data</li>
+            <li>Go to <a href="leads.html">Leads Page</a></li>
+            <li>Click "Import Excel" button</li>
+            <li>Select the downloaded file</li>
+            <li>Data will be imported automatically!</li>
+        </ol>
+    </div>
+
+    <div class="card">
+        <h2>Sample Data Preview:</h2>
+        <p>Here's what the data looks like:</p>
+        <table>
+            <tr>
+                <th>Company Name</th>
+                <th>Contact Name</th>
+                <th>Email</th>
+                <th>Mobile No</th>
+                <th>Lead Status</th>
+            </tr>
+            <tr>
+                <td>Acme Corporation</td>
+                <td>John Smith</td>
+                <td>john.smith@acme.com</td>
+                <td>+1-555-0101</td>
+                <td>New</td>
+            </tr>
+            <tr>
+                <td>Tech Innovations Ltd</td>
+                <td>Sarah Johnson</td>
+                <td>sarah.j@techinnovations.com</td>
+                <td>+1-555-0102</td>
+                <td>Contacted</td>
+            </tr>
+            <tr>
+                <td>Global Solutions Inc</td>
+                <td>Michael Brown</td>
+                <td>mbrown@globalsolutions.com</td>
+                <td>+1-555-0103</td>
+                <td>Follow-up</td>
+            </tr>
+        </table>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script>
+        const companies = [
+            'Acme Corporation', 'Tech Innovations Ltd', 'Global Solutions Inc', 'Digital Dynamics', 
+            'Smart Systems Co', 'Future Tech LLC', 'Innovation Hub', 'Data Experts Inc',
+            'Cloud Services Ltd', 'AI Solutions Corp', 'Cyber Security Pro', 'Web Masters Inc',
+            'Mobile Apps Co', 'Software House Ltd', 'IT Consultants Inc', 'Network Solutions',
+            'Database Systems', 'Analytics Corp', 'Business Intelligence Ltd', 'Enterprise Solutions'
+        ];
+
+        const firstNames = ['John', 'Sarah', 'Michael', 'Emily', 'David', 'Lisa', 'James', 'Jennifer', 'Robert', 'Maria'];
+        const lastNames = ['Smith', 'Johnson', 'Brown', 'Davis', 'Wilson', 'Moore', 'Taylor', 'Anderson', 'Thomas', 'Jackson'];
+        const industries = ['Technology', 'Finance', 'Healthcare', 'Retail', 'Manufacturing', 'Education', 'Real Estate', 'Marketing'];
+        const locations = ['New York', 'Los Angeles', 'Chicago', 'Houston', 'Phoenix', 'Philadelphia', 'San Antonio', 'San Diego'];
+        const statuses = ['New', 'Contacted', 'Follow-up', 'Qualified', 'Negotiation'];
+        const sources = ['Website', 'Referral', 'Social Media', 'Email Campaign', 'Cold Call', 'Trade Show'];
+        const bdes = ['Sales Rep 1', 'Sales Rep 2', 'Sales Rep 3', 'Manager User'];
+
+        function generateLead(index) {
+            const firstName = firstNames[index % firstNames.length];
+            const lastName = lastNames[Math.floor(index / firstNames.length) % lastNames.length];
+            const company = companies[index % companies.length];
+            const companyDomain = company.toLowerCase().replace(/[^a-z0-9]/g, '');
+            
+            return {
+                'Company Name': company,
+                'Contact Name': `${firstName} ${lastName}`,
+                'Email': `${firstName.toLowerCase()}.${lastName.toLowerCase()}@${companyDomain}.com`,
+                'Mobile No': `+1-555-${String(index + 100).padStart(4, '0')}`,
+                'Website': `www.${companyDomain}.com`,
+                'Industry': industries[index % industries.length],
+                'Location': locations[index % locations.length],
+                'Country': 'USA',
+                'Revenue': ['$1M-$5M', '$5M-$10M', '$10M-$50M', '$50M+'][index % 4],
+                'Employee Count': [50, 100, 250, 500, 1000][index % 5],
+                'ERP': ['SAP', 'Oracle', 'Microsoft Dynamics', 'None'][index % 4],
+                'Designation': ['CEO', 'CTO', 'VP Sales', 'Director', 'Manager'][index % 5],
+                'Direct Validation': ['Yes', 'No'][index % 2],
+                'LinkedIn': `linkedin.com/in/${firstName.toLowerCase()}${lastName.toLowerCase()}`,
+                'Lead Source': sources[index % sources.length],
+                'Lead Status': statuses[index % statuses.length],
+                'BDE': bdes[index % bdes.length],
+                'Data Status': 'Active',
+                'DB Date': new Date(2024, 0, (index % 28) + 1).toISOString().split('T')[0],
+                'Full Record Flag': 'Yes',
+                'Lead Created Date': new Date(2024, 0, (index % 28) + 1).toISOString().split('T')[0],
+                'Ageing Bucket': ['0-30 days', '31-60 days', '61-90 days'][index % 3],
+                'First Outreach Date': new Date(2024, 0, (index % 28) + 2).toISOString().split('T')[0],
+                'First Outreach Method': ['Email', 'Phone', 'LinkedIn'][index % 3],
+                'First Outreach Subject': 'Introduction to our services',
+                'Total Follow-ups': (index % 5) + 1,
+                'Last Action': ['Email sent', 'Call made', 'Meeting scheduled', 'Proposal sent'][index % 4],
+                'Days Since Last Action': (index % 10) + 1,
+                'Next Due Date': new Date(2024, 1, (index % 28) + 1).toISOString().split('T')[0],
+                'Follow-up Status': ['Pending', 'Completed', 'Overdue'][index % 3],
+                'Overdue Days': index % 2 === 0 ? 0 : (index % 5),
+                'Follow-up Priority': ['High', 'Medium', 'Low'][index % 3],
+                'Follow-up Volume': (index % 3) + 1,
+                'Prospect Comment': 'Interested in our solutions',
+                'BDE Remark': 'Good prospect, follow up regularly',
+                'Closing Date': '',
+                'Final Status': '',
+                'Closed Won': 'No',
+                'Closing Value': 0,
+                'Target Achieved': 'No',
+                'Days to Close': 0
+            };
+        }
+
+        function generateSmallSample() {
+            const leads = [];
+            for (let i = 0; i < 5; i++) {
+                leads.push(generateLead(i));
+            }
+            downloadExcel(leads, 'CRM_Sample_5_Leads.xlsx');
+            document.getElementById('smallOutput').innerHTML = '<p class="success">✓ Downloaded! Check your Downloads folder.</p>';
+        }
+
+        function generateLargeSample() {
+            const leads = [];
+            for (let i = 0; i < 50; i++) {
+                leads.push(generateLead(i));
+            }
+            downloadExcel(leads, 'CRM_Sample_50_Leads.xlsx');
+            document.getElementById('largeOutput').innerHTML = '<p class="success">✓ Downloaded! Check your Downloads folder.</p>';
+        }
+
+        function generateTemplate() {
+            const template = [generateLead(0)];
+            downloadExcel(template, 'CRM_Import_Template.xlsx');
+            document.getElementById('templateOutput').innerHTML = '<p class="success">✓ Downloaded! Check your Downloads folder.</p>';
+        }
+
+        function downloadExcel(data, filename) {
+            const ws = XLSX.utils.json_to_sheet(data);
+            
+            // Set column widths
+            const colWidths = [];
+            Object.keys(data[0]).forEach(() => colWidths.push({ wch: 20 }));
+            ws['!cols'] = colWidths;
+            
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, 'Leads');
+            
+            XLSX.writeFile(wb, filename);
+        }
+    </script>
+</body>
+</html>

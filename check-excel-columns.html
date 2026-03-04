@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Check Excel Columns</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #0f172a;
+            color: #f1f5f9;
+        }
+        .card {
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+        h1 { color: #3b82f6; }
+        button {
+            background: #1e40af;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 0;
+        }
+        button:hover { background: #1e3a8a; }
+        input[type="file"] {
+            margin: 15px 0;
+            padding: 10px;
+            background: #334155;
+            border: 1px solid #475569;
+            border-radius: 6px;
+            color: #f1f5f9;
+        }
+        pre {
+            background: #0f172a;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-size: 13px;
+        }
+        .success { color: #10b981; }
+        .error { color: #ef4444; }
+        .warning { color: #f59e0b; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #334155;
+            padding: 10px;
+            text-align: left;
+        }
+        th {
+            background: #334155;
+            color: #3b82f6;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>🔍 Check Excel Column Names</h1>
+        <p>Upload your Excel file to see what column names it has</p>
+        <input type="file" id="excelFile" accept=".xlsx,.xls,.csv">
+        <button onclick="checkColumns()">Check Columns</button>
+        <div id="result"></div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script>
+        function checkColumns() {
+            const fileInput = document.getElementById('excelFile');
+            const file = fileInput.files[0];
+            const resultDiv = document.getElementById('result');
+            
+            if (!file) {
+                resultDiv.innerHTML = '<p class="error">Please select a file first!</p>';
+                return;
+            }
+
+            const reader = new FileReader();
+            
+            reader.onload = function(e) {
+                try {
+                    const data = new Uint8Array(e.target.result);
+                    const workbook = XLSX.read(data, { type: 'array' });
+                    const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+                    const jsonData = XLSX.utils.sheet_to_json(firstSheet);
+                    
+                    if (jsonData.length === 0) {
+                        resultDiv.innerHTML = '<p class="error">No data found in Excel file</p>';
+                        return;
+                    }
+                    
+                    const columns = Object.keys(jsonData[0]);
+                    
+                    let html = '<h2 class="success">✓ File Read Successfully!</h2>';
+                    html += '<p>Rows found: ' + jsonData.length + '</p>';
+                    html += '<p>Columns found: ' + columns.length + '</p>';
+                    
+                    html += '<h3>Column Names in Your Excel:</h3>';
+                    html += '<table>';
+                    html += '<tr><th>#</th><th>Column Name</th><th>Expected Names</th></tr>';
+                    
+                    const expectedMapping = {
+                        'Company Name': ['Company Name', 'companyName', 'company', 'Company'],
+                        'Contact Name': ['Contact Name', 'contactName', 'name', 'Name'],
+                        'Email': ['Email', 'email', 'Email Address'],
+                        'Mobile No': ['Mobile No', 'mobileNo', 'Mobile', 'phone', 'Phone'],
+                        'Website': ['Website', 'website', 'web'],
+                        'Industry': ['Industry', 'industry'],
+                        'Location': ['Location', 'location', 'city'],
+                        'Country': ['Country', 'country'],
+                        'Lead Status': ['Lead Status', 'leadStatus', 'status', 'Status'],
+                        'Lead Source': ['Lead Source', 'leadSource', 'source', 'Source'],
+                        'BDE': ['BDE', 'bde', 'assigned to', 'Assignee']
+                    };
+                    
+                    columns.forEach((col, index) => {
+                        let match = 'Unknown';
+                        for (let [expected, variations] of Object.entries(expectedMapping)) {
+                            if (variations.includes(col)) {
+                                match = '✓ Matches: ' + expected;
+                                break;
+                            }
+                        }
+                        html += '<tr>';
+                        html += '<td>' + (index + 1) + '</td>';
+                        html += '<td><strong>' + col + '</strong></td>';
+                        html += '<td>' + match + '</td>';
+                        html += '</tr>';
+                    });
+                    
+                    html += '</table>';
+                    
+                    html += '<h3>First Row Data:</h3>';
+                    html += '<pre>' + JSON.stringify(jsonData[0], null, 2) + '</pre>';
+                    
+                    html += '<h3 class="warning">⚠️ If columns show "Unknown":</h3>';
+                    html += '<p>Those column names won\'t be imported. You need to rename them in Excel to match the expected names.</p>';
+                    
+                    resultDiv.innerHTML = html;
+                    
+                } catch (error) {
+                    resultDiv.innerHTML = '<p class="error">Error: ' + error.message + '</p>';
+                }
+            };
+            
+            reader.readAsArrayBuffer(file);
+        }
+    </script>
+</body>
+</html>

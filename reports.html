@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports - CRM Tracker</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar" id="sidebar">
+            <div class="logo">
+                <i class="fas fa-chart-line"></i>
+                <h2>CRM Tracker</h2>
+            </div>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item"><i class="fas fa-home"></i> Dashboard</a>
+                <a href="leads.html" class="nav-item"><i class="fas fa-users"></i> Leads</a>
+                <a href="customers.html" class="nav-item"><i class="fas fa-user-tie"></i> Customers</a>
+                <a href="tasks.html" class="nav-item"><i class="fas fa-tasks"></i> Tasks</a>
+                <a href="deals.html" class="nav-item"><i class="fas fa-handshake"></i> Deals</a>
+                <a href="calendar.html" class="nav-item"><i class="fas fa-calendar"></i> Calendar</a>
+                <a href="reports.html" class="nav-item active"><i class="fas fa-chart-bar"></i> Reports</a>
+                <a href="settings.html" class="nav-item"><i class="fas fa-cog"></i> Settings</a>
+            </nav>
+            <div class="user-profile">
+                <img src="https://via.placeholder.com/40" alt="User">
+                <div class="user-info">
+                    <span class="user-name" id="userName">Admin User</span>
+                    <span class="user-role" id="userRole">Administrator</span>
+                </div>
+                <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i></button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <button class="menu-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+                <h1>Reports & Analytics</h1>
+                <div class="header-actions">
+                    <button class="btn-secondary" onclick="exportReportToExcel()">
+                        <i class="fas fa-file-excel"></i> Export Report
+                    </button>
+                    <button class="btn-secondary" onclick="exportAllDataToExcel()">
+                        <i class="fas fa-download"></i> Export All Data
+                    </button>
+                </div>
+            </header>
+
+            <div class="content">
+                <div class="report-filters">
+                    <select id="reportType" class="filter-select">
+                        <option value="daily">Daily Report</option>
+                        <option value="monthly">Monthly Report</option>
+                        <option value="employee">Employee Performance</option>
+                        <option value="conversion">Conversion Rate</option>
+                    </select>
+                    <input type="date" id="startDate" class="filter-input">
+                    <input type="date" id="endDate" class="filter-input">
+                    <button class="btn-secondary" onclick="generateReport()">Generate</button>
+                </div>
+
+                <div class="report-stats">
+                    <div class="report-card">
+                        <h4>Total Sales</h4>
+                        <h2 id="reportSales">$0</h2>
+                    </div>
+                    <div class="report-card">
+                        <h4>New Leads</h4>
+                        <h2 id="reportLeads">0</h2>
+                    </div>
+                    <div class="report-card">
+                        <h4>Conversion Rate</h4>
+                        <h2 id="reportConversion">0%</h2>
+                    </div>
+                    <div class="report-card">
+                        <h4>Avg Deal Size</h4>
+                        <h2 id="reportAvgDeal">$0</h2>
+                    </div>
+                </div>
+
+                <div class="powerbi-section">
+                    <div class="powerbi-header">
+                        <h3><i class="fas fa-chart-pie"></i> Power BI Dashboard</h3>
+                        <button class="btn-secondary" onclick="configurePowerBI()">
+                            <i class="fas fa-cog"></i> Configure
+                        </button>
+                    </div>
+                    <div class="powerbi-embed" id="powerbiContainer">
+                        <iframe id="powerbiFrame" width="100%" height="800" frameborder="0" allowFullScreen="true"></iframe>
+                        <div class="powerbi-placeholder" id="powerbiPlaceholder">
+                            <i class="fas fa-chart-line"></i>
+                            <h4>Power BI Dashboard Integration</h4>
+                            <p>Connect your Power BI reports for advanced analytics</p>
+                            <div class="powerbi-steps">
+                                <div class="step">
+                                    <span class="step-number">1</span>
+                                    <p>Create reports in Power BI Desktop</p>
+                                </div>
+                                <div class="step">
+                                    <span class="step-number">2</span>
+                                    <p>Publish to Power BI Service</p>
+                                </div>
+                                <div class="step">
+                                    <span class="step-number">3</span>
+                                    <p>Get embed URL and configure below</p>
+                                </div>
+                            </div>
+                            <button class="btn-primary" onclick="configurePowerBI()">
+                                <i class="fas fa-plus"></i> Configure Power BI
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="report-charts">
+                    <div class="chart-card">
+                        <h3>Monthly Performance</h3>
+                        <canvas id="performanceChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Employee Performance</h3>
+                        <canvas id="employeeChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Power BI Configuration Modal -->
+    <div id="powerbiModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Configure Power BI Integration</h2>
+                <button class="close-btn" onclick="closePowerBIModal()">&times;</button>
+            </div>
+            <form id="powerbiForm">
+                <div class="form-group">
+                    <label>Power BI Embed URL *</label>
+                    <input type="url" id="powerbiUrl" placeholder="https://app.powerbi.com/view?r=..." required>
+                    <small>Get this from Power BI Service → File → Embed report → Publish to web</small>
+                </div>
+                <div class="form-group">
+                    <label>Report Name</label>
+                    <input type="text" id="powerbiReportName" placeholder="CRM Analytics Dashboard">
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="powerbiAutoRefresh">
+                        Auto-refresh every 5 minutes
+                    </label>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closePowerBIModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Save & Load Dashboard</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="js/notifications.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/excel-export.js"></script>
+    <script src="js/reports.js"></script>
+</body>
+</html>

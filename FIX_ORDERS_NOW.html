@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 Fix Orders Issue - 30 Seconds</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+        }
+        
+        .icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 36px;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 18px;
+        }
+        
+        .big-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px 50px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 24px;
+            font-weight: 700;
+            margin: 15px;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .big-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
+        }
+        
+        .big-button:active {
+            transform: translateY(-2px);
+        }
+        
+        .steps {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 40px;
+            text-align: left;
+        }
+        
+        .steps h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .step-item {
+            display: flex;
+            align-items: center;
+            margin: 15px 0;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .step-number {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 20px;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .step-text {
+            color: #555;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+        
+        .or-divider {
+            margin: 30px 0;
+            color: #999;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .keyboard-shortcut {
+            background: #263238;
+            color: #aed581;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-weight: 700;
+            display: inline-block;
+            margin: 0 5px;
+        }
+        
+        .success-message {
+            background: #e8f5e9;
+            border: 2px solid #4caf50;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+            display: none;
+        }
+        
+        .success-message.show {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="icon">🛒</div>
+        <h1>Orders Not Showing?</h1>
+        <p class="subtitle">Fix it in 30 seconds with one click!</p>
+        
+        <button class="big-button" onclick="fixNow()">
+            🚀 FIX IT NOW
+        </button>
+        
+        <div class="or-divider">OR</div>
+        
+        <div class="steps">
+            <h2>Manual Fix (If button doesn't work)</h2>
+            
+            <div class="step-item">
+                <div class="step-number">1</div>
+                <div class="step-text">
+                    Press <span class="keyboard-shortcut">Ctrl + F5</span> to hard refresh
+                </div>
+            </div>
+            
+            <div class="step-item">
+                <div class="step-number">2</div>
+                <div class="step-text">
+                    Or press <span class="keyboard-shortcut">Ctrl + Shift + Delete</span> and clear cache
+                </div>
+            </div>
+            
+            <div class="step-item">
+                <div class="step-number">3</div>
+                <div class="step-text">
+                    Go to <strong>orders.html</strong> and check if orders appear
+                </div>
+            </div>
+        </div>
+        
+        <div id="successMessage" class="success-message">
+            <div style="font-size: 48px; margin-bottom: 15px;">✅</div>
+            <h2 style="color: #2e7d32; margin-bottom: 10px;">Cache Cleared!</h2>
+            <p style="color: #555; font-size: 16px;">
+                The page will refresh in 2 seconds. Your orders should now appear!
+            </p>
+        </div>
+        
+        <div style="margin-top: 40px; padding-top: 30px; border-top: 2px solid #e0e0e0;">
+            <p style="color: #999; font-size: 14px; margin-bottom: 15px;">
+                Need more help? Try these tools:
+            </p>
+            <button class="big-button" style="font-size: 16px; padding: 15px 30px;" onclick="window.location.href='clear-cache.html'">
+                🔧 Advanced Cache Tool
+            </button>
+            <button class="big-button" style="font-size: 16px; padding: 15px 30px;" onclick="window.location.href='debug-orders.html'">
+                🔍 Debug Orders
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function fixNow() {
+            // Show success message
+            document.getElementById('successMessage').classList.add('show');
+            
+            // Clear service worker cache if exists
+            if ('caches' in window) {
+                caches.keys().then(names => {
+                    names.forEach(name => {
+                        caches.delete(name);
+                        console.log('🗑️ Cleared cache:', name);
+                    });
+                });
+            }
+            
+            // Log the fix
+            console.log('🚀 Clearing cache and reloading...');
+            console.log('📦 Orders in storage:', JSON.parse(localStorage.getItem('orders') || '[]').length);
+            
+            // Hard reload after 2 seconds
+            setTimeout(() => {
+                window.location.reload(true);
+            }, 2000);
+        }
+        
+        // Check if orders exist and show helpful message
+        window.addEventListener('DOMContentLoaded', () => {
+            const orders = JSON.parse(localStorage.getItem('orders') || '[]');
+            console.log('📊 Current orders in localStorage:', orders.length);
+            
+            if (orders.length > 0) {
+                console.log('✅ Orders exist! If not showing, cache needs to be cleared.');
+                console.log('📋 Orders:', orders);
+            } else {
+                console.log('⚠️ No orders in localStorage. Create one from RFQ Management first.');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Notifications - CRM Tracker</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #0f172a;
+            color: #f1f5f9;
+        }
+        .card {
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+        h1 {
+            color: #3b82f6;
+            margin-bottom: 10px;
+        }
+        .button-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        button {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            color: white;
+            transition: all 0.3s;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        .btn-success {
+            background: #10b981;
+        }
+        .btn-error {
+            background: #ef4444;
+        }
+        .btn-warning {
+            background: #f59e0b;
+        }
+        .btn-info {
+            background: #3b82f6;
+        }
+        .code-block {
+            background: #0f172a;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+        code {
+            color: #10b981;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>🔔 Toast Notification System</h1>
+        <p>Test the new notification system. Click the buttons below to see different notification types.</p>
+    </div>
+
+    <div class="card">
+        <h2>Try Different Notification Types:</h2>
+        <div class="button-group">
+            <button class="btn-success" onclick="showSuccess('Operation completed successfully!')">
+                ✓ Success Notification
+            </button>
+            <button class="btn-error" onclick="showError('An error occurred!')">
+                ✕ Error Notification
+            </button>
+            <button class="btn-warning" onclick="showWarning('Please check your input!')">
+                ⚠ Warning Notification
+            </button>
+            <button class="btn-info" onclick="showInfo('Here is some information')">
+                ℹ Info Notification
+            </button>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Custom Messages:</h2>
+        <div class="button-group">
+            <button class="btn-success" onclick="showSuccess('Lead created successfully!')">
+                Lead Created
+            </button>
+            <button class="btn-success" onclick="showSuccess('Excel file imported! 25 leads added.')">
+                Import Success
+            </button>
+            <button class="btn-error" onclick="showError('Failed to save lead. Please try again.')">
+                Save Failed
+            </button>
+            <button class="btn-warning" onclick="showWarning('Excel column names don\'t match. Please check your file.')">
+                Column Warning
+            </button>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Multiple Notifications:</h2>
+        <button class="btn-info" onclick="showMultiple()">
+            Show Multiple Notifications
+        </button>
+    </div>
+
+    <div class="card">
+        <h2>How to Use in Your Code:</h2>
+        
+        <h3>1. Include the script:</h3>
+        <div class="code-block">
+            <code>&lt;script src="js/notifications.js"&gt;&lt;/script&gt;</code>
+        </div>
+
+        <h3>2. Call the functions:</h3>
+        <div class="code-block">
+            <code>
+// Success notification<br>
+showSuccess('Lead created successfully!');<br>
+<br>
+// Error notification<br>
+showError('Failed to save data');<br>
+<br>
+// Warning notification<br>
+showWarning('Please check your input');<br>
+<br>
+// Info notification<br>
+showInfo('Processing your request');<br>
+<br>
+// Custom notification with duration<br>
+showNotification('Custom message', 'success', 5000);
+            </code>
+        </div>
+
+        <h3>3. Available Functions:</h3>
+        <ul style="line-height: 2;">
+            <li><code>showSuccess(message, duration)</code> - Green checkmark</li>
+            <li><code>showError(message, duration)</code> - Red X</li>
+            <li><code>showWarning(message, duration)</code> - Yellow warning</li>
+            <li><code>showInfo(message, duration)</code> - Blue info</li>
+            <li><code>showNotification(message, type, duration)</code> - Generic</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>Features:</h2>
+        <ul style="line-height: 2;">
+            <li>✓ Smooth slide-in animation</li>
+            <li>✓ Auto-dismiss after 3 seconds (customizable)</li>
+            <li>✓ Manual close button</li>
+            <li>✓ Multiple notifications stack nicely</li>
+            <li>✓ Color-coded by type</li>
+            <li>✓ No more annoying alert() popups!</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <a href="leads.html" style="color: #3b82f6; text-decoration: none;">
+            ← Back to Leads Page
+        </a>
+    </div>
+
+    <script src="js/notifications.js"></script>
+    <script>
+        function showMultiple() {
+            showInfo('Processing your request...');
+            setTimeout(() => showSuccess('Step 1 completed'), 500);
+            setTimeout(() => showSuccess('Step 2 completed'), 1000);
+            setTimeout(() => showSuccess('All done!'), 1500);
+        }
+    </script>
+</body>
+</html>

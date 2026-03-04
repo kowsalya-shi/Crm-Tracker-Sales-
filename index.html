@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRM Tracker - Dashboard</title>
+    <link rel="stylesheet" href="css/style.css?v=5.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="logo">
+                <i class="fas fa-chart-line"></i>
+                <div>
+                    <h2>CRM Tracker</h2>
+                    <small class="company-name-display" style="font-size: 11px; color: var(--text-secondary);"></small>
+                </div>
+            </div>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item active">
+                    <i class="fas fa-home"></i> Dashboard
+                </a>
+                <a href="pipeline.html" class="nav-item">
+                    <i class="fas fa-stream"></i> Pipeline
+                </a>
+                <a href="leads.html" class="nav-item">
+                    <i class="fas fa-users"></i> Leads
+                </a>
+                <a href="contacts.html" class="nav-item">
+                    <i class="fas fa-address-book"></i> Contacts
+                </a>
+                <a href="bde-performance.html" class="nav-item">
+                    <i class="fas fa-trophy"></i> BDE Performance
+                </a>
+                <a href="customers.html" class="nav-item">
+                    <i class="fas fa-user-tie"></i> Customers
+                </a>
+                <a href="rfq-management.html" class="nav-item">
+                    <i class="fas fa-file-invoice"></i> RFQ Management
+                </a>
+                <a href="payments.html" class="nav-item">
+                    <i class="fas fa-credit-card"></i> Payments
+                </a>
+                <a href="tasks.html" class="nav-item">
+                    <i class="fas fa-tasks"></i> Tasks
+                </a>
+                <a href="deals.html" class="nav-item">
+                    <i class="fas fa-handshake"></i> Deals
+                </a>
+                <a href="calendar.html" class="nav-item">
+                    <i class="fas fa-calendar"></i> Calendar
+                </a>
+                <a href="automation.html" class="nav-item">
+                    <i class="fas fa-robot"></i> Automation
+                </a>
+                <a href="email-automation.html" class="nav-item">
+                    <i class="fas fa-envelope-open-text"></i> AI Email
+                </a>
+                <a href="reports.html" class="nav-item">
+                    <i class="fas fa-chart-bar"></i> Reports
+                </a>
+                <a href="settings.html" class="nav-item">
+                    <i class="fas fa-cog"></i> Settings
+                </a>
+            </nav>
+            <div class="user-profile">
+                <div class="user-avatar">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <div class="user-info">
+                    <span class="user-name" id="userName">Admin User</span>
+                    <span class="user-role" id="userRole">Administrator</span>
+                </div>
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <button class="menu-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1>Dashboard</h1>
+                <div class="header-actions">
+                    <button class="btn-secondary" onclick="exportAllDataToExcel()">
+                        <i class="fas fa-file-excel"></i> Export All Data
+                    </button>
+                    <button class="notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">5</span>
+                    </button>
+                </div>
+            </header>
+
+            <div class="content">
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon blue">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalLeads">0</h3>
+                            <p>Total Leads</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon green">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="convertedLeads">0</h3>
+                            <p>Converted Leads</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon orange">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="revenue">$0</h3>
+                            <p>Revenue</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon red">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="pendingTasks">0</h3>
+                            <p>Pending Tasks</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <h3>Sales Trend</h3>
+                        <canvas id="salesChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Lead Sources</h3>
+                        <canvas id="leadSourceChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Recent Activities -->
+                <div class="recent-section">
+                    <div class="section-card">
+                        <h3>Top Performing BDEs</h3>
+                        <div id="topBDEsList" class="activity-list"></div>
+                        <a href="bde-performance.html" style="display: block; text-align: center; margin-top: 15px; color: var(--primary); text-decoration: none;">
+                            View Full Performance Report →
+                        </a>
+                    </div>
+                    <div class="section-card">
+                        <h3>Follow-ups Today</h3>
+                        <div id="followUpsList" class="activity-list"></div>
+                    </div>
+                    <div class="section-card">
+                        <h3>Recent Leads</h3>
+                        <div id="recentLeadsList" class="activity-list"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="js/notifications.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/excel-export.js"></script>
+    <script src="js/demo-data-generator.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

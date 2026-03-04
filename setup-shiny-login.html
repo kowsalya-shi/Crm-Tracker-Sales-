@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Setup Shiny Login</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+            color: #f1f5f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: #1e293b;
+            padding: 50px;
+            border-radius: 16px;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+        h1 { color: #3b82f6; margin-bottom: 10px; }
+        .subtitle { color: #94a3b8; margin-bottom: 30px; }
+        button {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            margin: 20px 0;
+            transition: all 0.3s;
+        }
+        button:hover { 
+            background: #059669;
+            transform: scale(1.05);
+        }
+        .credentials {
+            background: #334155;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        .credentials h3 {
+            color: #3b82f6;
+            margin-top: 0;
+        }
+        .cred-item {
+            margin: 10px 0;
+            font-size: 16px;
+        }
+        .cred-label {
+            color: #94a3b8;
+            font-weight: bold;
+        }
+        .cred-value {
+            color: #f1f5f9;
+            font-family: monospace;
+            font-size: 18px;
+        }
+        .success {
+            background: #10b981;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            display: none;
+        }
+        .success.show { display: block; }
+        a.login-btn {
+            display: inline-block;
+            background: #3b82f6;
+            color: white;
+            padding: 15px 40px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        a.login-btn:hover {
+            background: #2563eb;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔐 Setup Your Login</h1>
+        <p class="subtitle">Click below to activate your credentials</p>
+        
+        <div class="credentials">
+            <h3>Your Login Credentials:</h3>
+            <div class="cred-item">
+                <span class="cred-label">Email:</span><br>
+                <span class="cred-value">shinydora753152@gmail.com</span>
+            </div>
+            <div class="cred-item">
+                <span class="cred-label">Password:</span><br>
+                <span class="cred-value">Shiny@08</span>
+            </div>
+            <div class="cred-item">
+                <span class="cred-label">Role:</span><br>
+                <span class="cred-value">Admin</span>
+            </div>
+        </div>
+        
+        <button onclick="setupLogin()">✨ Activate Login</button>
+        
+        <div id="result" class="success">
+            <h2>✅ Success!</h2>
+            <p>Your login is now active!</p>
+            <a href="login.html" class="login-btn">Go to Login Page →</a>
+        </div>
+    </div>
+
+    <script>
+        function setupLogin() {
+            try {
+                // Clear everything
+                localStorage.clear();
+                
+                // Create your user
+                const users = [
+                    {
+                        id: 1,
+                        companyId: 1,
+                        name: 'Shiny',
+                        email: 'shinydora753152@gmail.com',
+                        password: 'Shiny@08',
+                        role: 'Admin',
+                        status: 'Active'
+                    }
+                ];
+                
+                // Save users
+                localStorage.setItem('users', JSON.stringify(users));
+                
+                // Create company
+                const companies = [
+                    {
+                        id: 1,
+                        name: 'Shiny Company',
+                        industry: 'Technology',
+                        plan: 'Enterprise',
+                        status: 'Active',
+                        created: new Date().toISOString().split('T')[0]
+                    }
+                ];
+                localStorage.setItem('companies', JSON.stringify(companies));
+                
+                // Set default company
+                localStorage.setItem('currentCompanyId', '1');
+                
+                // Initialize empty data
+                localStorage.setItem('leads', '[]');
+                localStorage.setItem('customers', '[]');
+                localStorage.setItem('tasks', '[]');
+                localStorage.setItem('deals', '[]');
+                
+                // Show success
+                document.getElementById('result').classList.add('show');
+                
+                // Auto redirect after 2 seconds
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 2000);
+                
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+        }
+    </script>
+</body>
+</html>

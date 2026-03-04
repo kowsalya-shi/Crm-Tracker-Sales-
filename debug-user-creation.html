@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug User Creation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            background: #0f172a;
+            color: #f1f5f9;
+        }
+        .card {
+            background: #1e293b;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+        h1 { color: #3b82f6; margin-bottom: 10px; }
+        h2 { color: #60a5fa; margin-top: 20px; }
+        button {
+            background: #1e40af;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 5px;
+            font-size: 14px;
+        }
+        button:hover { background: #1e3a8a; }
+        .output {
+            background: #0f172a;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 10px 0;
+            max-height: 300px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 12px;
+        }
+        .success { color: #10b981; }
+        .error { color: #ef4444; }
+        .warning { color: #f59e0b; }
+        .info { color: #3b82f6; }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            background: #334155;
+            border: 1px solid #475569;
+            border-radius: 6px;
+            color: #f1f5f9;
+        }
+        .form-group {
+            margin: 15px 0;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>🔍 Debug User Creation</h1>
+        <p>This page helps debug why users aren't being saved</p>
+    </div>
+
+    <div class="card">
+        <h2>Step 1: Check Current State</h2>
+        <button onclick="checkLocalStorage()">Check localStorage</button>
+        <button onclick="checkDemoData()">Check demoData</button>
+        <button onclick="checkAPI()">Check API Functions</button>
+        <div id="stateOutput" class="output"></div>
+    </div>
+
+    <div class="card">
+        <h2>Step 2: Create Test User</h2>
+        <div class="form-group">
+            <label>Name:</label>
+            <input type="text" id="testName" value="Test User">
+        </div>
+        <div class="form-group">
+            <label>Email:</label>
+            <input type="email" id="testEmail" value="test@example.com">
+        </div>
+        <div class="form-group">
+            <label>Password:</label>
+            <input type="password" id="testPassword" value="test123">
+        </div>
+        <div class="form-group">
+            <label>Role:</label>
+            <select id="testRole">
+                <option value="Admin">Admin</option>
+                <option value="Manager">Manager</option>
+                <option value="Sales Executive">Sales Executive</option>
+                <option value="Support">Support</option>
+            </select>
+        </div>
+        <button onclick="createUserStep1()">Step 1: Prepare Data</button>
+        <button onclick="createUserStep2()">Step 2: Call API</button>
+        <button onclick="createUserStep3()">Step 3: Verify Save</button>
+        <button onclick="createUserComplete()">Do All Steps</button>
+        <div id="createOutput" class="output"></div>
+    </div>
+
+    <div class="card">
+        <h2>Step 3: View Results</h2>
+        <button onclick="viewUsers()">View All Users</button>
+        <button onclick="reloadPage()">Reload Page</button>
+        <div id="resultsOutput" class="output"></div>
+    </div>
+
+    <div class="card">
+        <h2>Step 4: Fix Issues</h2>
+        <button onclick="initializeUsers()">Initialize Default Users</button>
+        <button onclick="clearAndReset()">Clear & Reset Everything</button>
+        <div id="fixOutput" class="output"></div>
+    </div>
+
+    <div class="card">
+        <a href="settings.html" style="color: #3b82f6;">← Back to Settings</a> |
+        <a href="test-user-creation.html" style="color: #3b82f6;">Simple Test Page</a>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script>
+        function log(outputId, message, type = 'info') {
+            const output = document.getElementById(outputId);
+            const colors = {
+                success: '#10b981',
+                error: '#ef4444',
+                warning: '#f59e0b',
+                info: '#3b82f6'
+            };
+            const color = colors[type] || colors.info;
+            output.innerHTML += `<div style="color: ${color}; margin: 3px 0;">${message}</div>`;
+            output.scrollTop = output.scrollHeight;
+        }
+
+        function clear(outputId) {
+            document.getElementById(outputId).innerHTML = '';
+        }
+
+        function checkLocalStorage() {
+            clear('stateOutput');
+            log('stateOutput', '=== localStorage Check ===', 'info');
+            
+            const users = localStorage.getItem('users');
+            if (!users) {
+                log('stateOutput', '❌ No users in localStorage', 'error');
+            } else {
+                const parsed = JSON.parse(users);
+                log('stateOutput', `✅ Found ${parsed.length} users in localStorage`, 'success');
+                log('stateOutput', JSON.stringify(parsed, null, 2));
+            }
+        }
+
+        function checkDemoData() {
+            clear('stateOutput');
+            log('stateOutput', '=== demoData Check ===', 'info');
+            
+            if (typeof demoData === 'undefined') {
+                log('stateOutput', '❌ demoData is not defined!', 'error');
+                return;
+            }
+            
+            log('stateOutput', `✅ demoData exists`, 'success');
+            log('stateOutput', `Users in demoData: ${demoData.users ? demoData.users.length : 0}`, 'info');
+            
+            if (demoData.users && demoData.users.length > 0) {
+                log('stateOutput', JSON.stringify(demoData.users, null, 2));
+            }
+        }
+
+        async function checkAPI() {
+            clear('stateOutput');
+            log('stateOutput', '=== API Check ===', 'info');
+            
+            if (typeof api === 'undefined') {
+                log('stateOutput', '❌ api object is not defined!', 'error');
+                return;
+            }
+            
+            log('stateOutput', '✅ api object exists', 'success');
+            log('stateOutput', 'Available methods:', 'info');
+            log('stateOutput', '- api.getUsers()', 'info');
+            log('stateOutput', '- api.createUser(data)', 'info');
+            log('stateOutput', '- api.updateUser(data)', 'info');
+            log('stateOutput', '- api.deleteUser(id)', 'info');
+            
+            try {
+                const users = await api.getUsers();
+                log('stateOutput', `\n✅ api.getUsers() returned ${users.length} users`, 'success');
+            } catch (error) {
+                log('stateOutput', `❌ api.getUsers() failed: ${error.message}`, 'error');
+            }
+        }
+
+        let testUserData = null;
+
+        function createUserStep1() {
+            clear('createOutput');
+            log('createOutput', '=== Step 1: Prepare Data ===', 'info');
+            
+            testUserData = {
+                name: document.getElementById('testName').value,
+                email: document.getElementById('testEmail').value,
+                password: document.getElementById('testPassword').value,
+                role: document.getElementById('testRole').value,
+                status: 'Active'
+            };
+            
+            log('createOutput', '✅ User data prepared:', 'success');
+            log('createOutput', JSON.stringify(testUserData, null, 2));
+            
+            // Validate
+            if (!testUserData.name || !testUserData.email || !testUserData.password) {
+                log('createOutput', '❌ Missing required fields!', 'error');
+                return;
+            }
+            
+            log('createOutput', '✅ All required fields present', 'success');
+        }
+
+        async function createUserStep2() {
+            if (!testUserData) {
+                log('createOutput', '❌ Run Step 1 first!', 'error');
+                return;
+            }
+            
+            log('createOutput', '\n=== Step 2: Call API ===', 'info');
+            
+            try {
+                log('createOutput', 'Calling api.createUser()...', 'info');
+                const result = await api.createUser(testUserData);
+                log('createOutput', '✅ API call successful!', 'success');
+                log('createOutput', 'Result:', 'info');
+                log('createOutput', JSON.stringify(result, null, 2));
+            } catch (error) {
+                log('createOutput', `❌ API call failed: ${error.message}`, 'error');
+                console.error('Full error:', error);
+            }
+        }
+
+        function createUserStep3() {
+            log('createOutput', '\n=== Step 3: Verify Save ===', 'info');
+            
+            // Check localStorage
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            log('createOutput', `Users in localStorage: ${users.length}`, 'info');
+            
+            // Check if our test user is there
+            const found = users.find(u => u.email === testUserData.email);
+            if (found) {
+                log('createOutput', '✅ User found in localStorage!', 'success');
+                log('createOutput', JSON.stringify(found, null, 2));
+            } else {
+                log('createOutput', '❌ User NOT found in localStorage!', 'error');
+                log('createOutput', 'All users:', 'info');
+                log('createOutput', JSON.stringify(users, null, 2));
+            }
+        }
+
+        async function createUserComplete() {
+            createUserStep1();
+            await new Promise(resolve => setTimeout(resolve, 500));
+            await createUserStep2();
+            await new Promise(resolve => setTimeout(resolve, 500));
+            createUserStep3();
+        }
+
+        async function viewUsers() {
+            clear('resultsOutput');
+            log('resultsOutput', '=== All Users ===', 'info');
+            
+            try {
+                const users = await api.getUsers();
+                log('resultsOutput', `Total users: ${users.length}`, 'success');
+                
+                if (users.length === 0) {
+                    log('resultsOutput', '⚠️ No users found!', 'warning');
+                } else {
+                    users.forEach((user, index) => {
+                        log('resultsOutput', `\n${index + 1}. ${user.name}`, 'info');
+                        log('resultsOutput', `   Email: ${user.email}`, 'info');
+                        log('resultsOutput', `   Role: ${user.role}`, 'info');
+                        log('resultsOutput', `   ID: ${user.id}`, 'info');
+                    });
+                }
+            } catch (error) {
+                log('resultsOutput', `❌ Error: ${error.message}`, 'error');
+            }
+        }
+
+        function reloadPage() {
+            location.reload();
+        }
+
+        function initializeUsers() {
+            clear('fixOutput');
+            log('fixOutput', '=== Initializing Default Users ===', 'info');
+            
+            const defaultUsers = [
+                { id: 1, companyId: null, name: 'Super Admin', email: 'superadmin@crm.com', password: 'super123', role: 'Super Admin', status: 'Active' },
+                { id: 2, companyId: 1, name: 'Admin User', email: 'admin@crm.com', password: 'admin123', role: 'Admin', status: 'Active' },
+                { id: 3, companyId: 1, name: 'Manager User', email: 'manager@crm.com', password: 'manager123', role: 'Manager', status: 'Active' },
+                { id: 4, companyId: 1, name: 'Sales Rep 1', email: 'sales@crm.com', password: 'sales123', role: 'Sales Executive', status: 'Active' }
+            ];
+            
+            localStorage.setItem('users', JSON.stringify(defaultUsers));
+            log('fixOutput', `✅ Initialized ${defaultUsers.length} default users`, 'success');
+            log('fixOutput', 'Reload the page to see changes', 'warning');
+        }
+
+        function clearAndReset() {
+            if (!confirm('This will clear ALL data and reset to defaults. Continue?')) return;
+            
+            clear('fixOutput');
+            log('fixOutput', '=== Clearing and Resetting ===', 'info');
+            
+            // Clear all data
+            localStorage.clear();
+            log('fixOutput', '✅ Cleared localStorage', 'success');
+            
+            // Initialize defaults
+            initializeUsers();
+            
+            log('fixOutput', '\n✅ Reset complete!', 'success');
+            log('fixOutput', 'Reloading page in 2 seconds...', 'info');
+            
+            setTimeout(() => location.reload(), 2000);
+        }
+
+        // Auto-run checks on load
+        window.addEventListener('load', () => {
+            checkLocalStorage();
+        });
+    </script>
+</body>
+</html>

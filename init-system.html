@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Initialize CRM System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: #f1f5f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: #1e293b;
+            padding: 40px;
+            border-radius: 12px;
+            max-width: 500px;
+            text-align: center;
+        }
+        h1 { color: #3b82f6; margin-bottom: 20px; }
+        button {
+            background: #1e40af;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px;
+        }
+        button:hover { background: #1e3a8a; }
+        .success { color: #10b981; margin: 20px 0; }
+        .error { color: #ef4444; margin: 20px 0; }
+        .credentials {
+            background: #334155;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        a {
+            display: inline-block;
+            background: #10b981;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 6px;
+            text-decoration: none;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Initialize CRM System</h1>
+        <p>Click below to set up the system with all users and data</p>
+        <button onclick="initializeSystem()">Initialize System</button>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function initializeSystem() {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = '<p>Initializing...</p>';
+            
+            try {
+                // Clear everything first
+                localStorage.clear();
+                
+                // Initialize users
+                const users = [
+                    { id: 1, companyId: null, name: 'Super Admin', email: 'superadmin@crm.com', password: 'super123', role: 'Super Admin', status: 'Active' },
+                    { id: 2, companyId: 1, name: 'Admin User', email: 'admin@crm.com', password: 'admin123', role: 'Admin', status: 'Active' },
+                    { id: 3, companyId: 1, name: 'Manager User', email: 'manager@crm.com', password: 'manager123', role: 'Manager', status: 'Active' },
+                    { id: 4, companyId: 1, name: 'Sales Rep 1', email: 'sales@crm.com', password: 'sales123', role: 'Sales Executive', status: 'Active' },
+                    { id: 5, companyId: 2, name: 'Marketing Admin', email: 'admin@marketing.com', password: 'admin123', role: 'Admin', status: 'Active' },
+                    { id: 6, companyId: 2, name: 'Marketing Manager', email: 'manager@marketing.com', password: 'manager123', role: 'Manager', status: 'Active' },
+                    { id: 7, companyId: 3, name: 'Finance Admin', email: 'admin@finance.com', password: 'admin123', role: 'Admin', status: 'Active' }
+                ];
+                localStorage.setItem('users', JSON.stringify(users));
+                
+                // Initialize companies
+                const companies = [
+                    { id: 1, name: 'Tech Solutions Inc', industry: 'Technology', plan: 'Enterprise', status: 'Active', created: '2023-01-01' },
+                    { id: 2, name: 'Global Marketing Co', industry: 'Marketing', plan: 'Professional', status: 'Active', created: '2023-02-15' },
+                    { id: 3, name: 'Finance Experts Ltd', industry: 'Finance', plan: 'Business', status: 'Active', created: '2023-03-20' }
+                ];
+                localStorage.setItem('companies', JSON.stringify(companies));
+                
+                // Initialize empty arrays for other data
+                localStorage.setItem('leads', '[]');
+                localStorage.setItem('customers', '[]');
+                localStorage.setItem('tasks', '[]');
+                localStorage.setItem('deals', '[]');
+                
+                // Set default company
+                localStorage.setItem('currentCompanyId', '1');
+                
+                resultDiv.innerHTML = `
+                    <div class="success">
+                        <h2>✅ System Initialized Successfully!</h2>
+                        <div class="credentials">
+                            <h3>Login Credentials:</h3>
+                            <p><strong>Email:</strong> admin@crm.com</p>
+                            <p><strong>Password:</strong> admin123</p>
+                            <hr style="margin: 15px 0; border-color: #475569;">
+                            <p><strong>Other accounts:</strong></p>
+                            <p>manager@crm.com / manager123</p>
+                            <p>sales@crm.com / sales123</p>
+                            <p>superadmin@crm.com / super123</p>
+                        </div>
+                        <a href="login.html">Go to Login Page →</a>
+                    </div>
+                `;
+                
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="error">❌ Error: ${error.message}</div>`;
+            }
+        }
+    </script>
+</body>
+</html>

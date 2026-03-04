@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Email Automation - CRM Tracker</title>
+    <link rel="stylesheet" href="css/style.css?v=5.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar" id="sidebar">
+            <div class="logo">
+                <i class="fas fa-chart-line"></i>
+                <h2>CRM Tracker</h2>
+            </div>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item"><i class="fas fa-home"></i> Dashboard</a>
+                <a href="pipeline.html" class="nav-item"><i class="fas fa-stream"></i> Pipeline</a>
+                <a href="leads.html" class="nav-item"><i class="fas fa-users"></i> Leads</a>
+                <a href="contacts.html" class="nav-item"><i class="fas fa-address-book"></i> Contacts</a>
+                <a href="customers.html" class="nav-item"><i class="fas fa-user-tie"></i> Customers</a>
+                <a href="rfq-management.html" class="nav-item"><i class="fas fa-file-invoice"></i> RFQ Management</a>
+                <a href="payments.html" class="nav-item"><i class="fas fa-credit-card"></i> Payments</a>
+                <a href="tasks.html" class="nav-item"><i class="fas fa-tasks"></i> Tasks</a>
+                <a href="deals.html" class="nav-item"><i class="fas fa-handshake"></i> Deals</a>
+                <a href="calendar.html" class="nav-item"><i class="fas fa-calendar"></i> Calendar</a>
+                <a href="automation.html" class="nav-item"><i class="fas fa-robot"></i> Automation</a>
+                <a href="email-automation.html" class="nav-item active"><i class="fas fa-envelope-open-text"></i> AI Email</a>
+                <a href="reports.html" class="nav-item"><i class="fas fa-chart-bar"></i> Reports</a>
+                <a href="settings.html" class="nav-item"><i class="fas fa-cog"></i> Settings</a>
+            </nav>
+            <div class="user-profile">
+                <div class="user-avatar">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <div class="user-info">
+                    <span class="user-name" id="userName">Admin User</span>
+                    <span class="user-role" id="userRole">Administrator</span>
+                </div>
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <button class="menu-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+                <h1><i class="fas fa-robot"></i> AI Email Automation</h1>
+                <div class="header-actions">
+                    <button class="btn-secondary" onclick="refreshInbox()">
+                        <i class="fas fa-sync-alt"></i> Refresh Inbox
+                    </button>
+                </div>
+            </header>
+
+            <div class="content">
+                <!-- AI Status Banner -->
+                <div class="ai-status-banner">
+                    <div class="ai-status-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="ai-status-info">
+                        <h3>AI Email Assistant Active</h3>
+                        <p>Automatically analyzing incoming emails and generating RFQs</p>
+                    </div>
+                    <div class="ai-status-indicator">
+                        <span class="status-dot active"></span>
+                        <span>Online</span>
+                    </div>
+                </div>
+
+                <!-- Email Inbox Container -->
+                <div class="email-inbox-container">
+                    <!-- Email List -->
+                    <div class="email-list">
+                        <h3 style="margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-inbox"></i> Inbox
+                            <span class="unread-count">3</span>
+                        </h3>
+                        <div id="emailListContainer"></div>
+                    </div>
+
+                    <!-- Email Preview -->
+                    <div class="email-preview">
+                        <div id="emailPreviewContainer">
+                            <div style="text-align: center; padding: 60px 20px; color: var(--text-muted);">
+                                <i class="fas fa-envelope-open" style="font-size: 64px; margin-bottom: 20px; opacity: 0.3;"></i>
+                                <p>Select an email to view</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/notifications.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/email-automation.js?v=2.0"></script>
+</body>
+</html>

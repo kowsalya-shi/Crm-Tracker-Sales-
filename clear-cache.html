@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔄 Clear Cache & Fix Orders</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 800px;
+            width: 100%;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 32px;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+        
+        .alert {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin-bottom: 30px;
+            border-radius: 5px;
+        }
+        
+        .alert strong {
+            color: #856404;
+        }
+        
+        .step {
+            background: #f8f9fa;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .step h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+        
+        .step p {
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        
+        .button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            margin: 5px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .button.success {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        }
+        
+        .button.danger {
+            background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+        }
+        
+        .button.info {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        
+        .result {
+            margin-top: 20px;
+            padding: 20px;
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            border-radius: 8px;
+            display: none;
+        }
+        
+        .result.show {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+        
+        .result.error {
+            background: #ffebee;
+            border-left-color: #f44336;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .status-box {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border: 2px solid #e0e0e0;
+        }
+        
+        .status-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .status-item:last-child {
+            border-bottom: none;
+        }
+        
+        .status-label {
+            font-weight: 600;
+            color: #555;
+        }
+        
+        .status-value {
+            color: #667eea;
+            font-weight: 700;
+        }
+        
+        .instructions {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        
+        .instructions h3 {
+            color: #1976d2;
+            margin-bottom: 10px;
+        }
+        
+        .instructions ol {
+            margin-left: 20px;
+            color: #555;
+        }
+        
+        .instructions li {
+            margin: 8px 0;
+            line-height: 1.6;
+        }
+        
+        .success-icon {
+            font-size: 48px;
+            text-align: center;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔄 Clear Cache & Fix Orders</h1>
+        <p class="subtitle">Troubleshooting tool for orders not showing issue</p>
+        
+        <div class="alert">
+            <strong>⚠️ Common Issue:</strong> Orders created from RFQs not appearing due to browser cache. This tool will help fix it!
+        </div>
+        
+        <!-- Step 1: Check Current Status -->
+        <div class="step">
+            <h2>📊 Step 1: Check Current Status</h2>
+            <p>Let's see what's in your localStorage right now</p>
+            <button class="button info" onclick="checkStatus()">🔍 Check Status</button>
+            <div id="statusResult" class="result"></div>
+        </div>
+        
+        <!-- Step 2: Clear Browser Cache -->
+        <div class="step">
+            <h2>🧹 Step 2: Clear Browser Cache</h2>
+            <p>This will force the browser to reload all JavaScript files with the latest code</p>
+            <div class="instructions">
+                <h3>Manual Cache Clear Instructions:</h3>
+                <ol>
+                    <li><strong>Chrome/Edge:</strong> Press <code>Ctrl + Shift + Delete</code></li>
+                    <li>Select "Cached images and files"</li>
+                    <li>Click "Clear data"</li>
+                    <li>OR simply press <code>Ctrl + F5</code> to hard refresh</li>
+                </ol>
+            </div>
+            <button class="button" onclick="hardRefresh()">🔄 Hard Refresh Page</button>
+        </div>
+        
+        <!-- Step 3: Test Order Creation -->
+        <div class="step">
+            <h2>🧪 Step 3: Create Test Order</h2>
+            <p>Create a test order to verify everything is working</p>
+            <button class="button success" onclick="createTestOrder()">✨ Create Test Order</button>
+            <div id="testResult" class="result"></div>
+        </div>
+        
+        <!-- Step 4: Navigate to Pages -->
+        <div class="step">
+            <h2>🚀 Step 4: Test the Fix</h2>
+            <p>Go to the pages and verify orders are showing correctly</p>
+            <button class="button" onclick="window.location.href='rfq-management.html'">
+                📋 RFQ Management
+            </button>
+            <button class="button" onclick="window.location.href='orders.html'">
+                🛒 Orders Page
+            </button>
+            <button class="button info" onclick="window.location.href='debug-orders.html'">
+                🔧 Debug Tool
+            </button>
+        </div>
+        
+        <!-- Emergency Reset -->
+        <div class="step">
+            <h2>🆘 Emergency: Reset Everything</h2>
+            <p style="color: #d32f2f;">⚠️ Only use if nothing else works. This will delete ALL data!</p>
+            <button class="button danger" onclick="emergencyReset()">💣 Reset All Data</button>
+        </div>
+    </div>
+
+    <script>
+        function checkStatus() {
+            const result = document.getElementById('statusResult');
+            
+            const rfqs = JSON.parse(localStorage.getItem('rfqs') || '[]');
+            const orders = JSON.parse(localStorage.getItem('orders') || '[]');
+            const customers = JSON.parse(localStorage.getItem('customers') || '[]');
+            
+            const approvedRFQs = rfqs.filter(r => r.status === 'Approved');
+            const orderedRFQs = rfqs.filter(r => r.status === 'Ordered');
+            
+            let html = `
+                <div class="status-box">
+                    <div class="status-item">
+                        <span class="status-label">📋 Total RFQs:</span>
+                        <span class="status-value">${rfqs.length}</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">✅ Approved RFQs (ready for order):</span>
+                        <span class="status-value">${approvedRFQs.length}</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">📦 RFQs converted to orders:</span>
+                        <span class="status-value">${orderedRFQs.length}</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">🛒 Total Orders:</span>
+                        <span class="status-value">${orders.length}</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">👥 Total Customers:</span>
+                        <span class="status-value">${customers.length}</span>
+                    </div>
+                </div>
+            `;
+            
+            if (orders.length === 0 && orderedRFQs.length > 0) {
+                html += `
+                    <div style="margin-top: 20px; padding: 15px; background: #fff3cd; border-radius: 8px;">
+                        <strong style="color: #856404;">⚠️ ISSUE DETECTED!</strong>
+                        <p style="color: #856404; margin-top: 10px;">
+                            You have ${orderedRFQs.length} RFQ(s) marked as "Ordered" but ${orders.length} orders in storage.
+                            This suggests orders were created but the page isn't loading them due to cache issues.
+                        </p>
+                        <p style="color: #856404; margin-top: 10px;">
+                            <strong>Solution:</strong> Clear your browser cache (Step 2) and hard refresh!
+                        </p>
+                    </div>
+                `;
+            } else if (orders.length > 0) {
+                html += `
+                    <div style="margin-top: 20px; padding: 15px; background: #e8f5e9; border-radius: 8px;">
+                        <div class="success-icon">✅</div>
+                        <strong style="color: #2e7d32; display: block; text-align: center;">
+                            Orders exist in storage! If they're not showing, clear cache and refresh.
+                        </strong>
+                    </div>
+                `;
+            }
+            
+            result.innerHTML = html;
+            result.classList.add('show');
+        }
+        
+        function hardRefresh() {
+            if (confirm('This will hard refresh the page and clear cached files. Continue?')) {
+                // Clear service worker cache if exists
+                if ('caches' in window) {
+                    caches.keys().then(names => {
+                        names.forEach(name => caches.delete(name));
+                    });
+                }
+                
+                // Hard reload
+                window.location.reload(true);
+            }
+        }
+        
+        function createTestOrder() {
+            const result = document.getElementById('testResult');
+            
+            const orders = JSON.parse(localStorage.getItem('orders') || '[]');
+            const orderNumber = `ORD-${new Date().getFullYear()}-${String(orders.length + 1).padStart(3, '0')}`;
+            
+            const testOrder = {
+                id: Date.now(),
+                orderNumber: orderNumber,
+                rfqId: Date.now() - 1000,
+                rfqNumber: 'RFQ-TEST-' + Date.now(),
+                quotationNumber: 'QUO-TEST-' + Date.now(),
+                customer: 'Test Customer Inc',
+                customerId: Date.now(),
+                orderDate: new Date().toISOString().split('T')[0],
+                items: [
+                    {
+                        id: 1,
+                        description: 'Test Product A',
+                        quantity: 10,
+                        unitPrice: 5000,
+                        total: 50000
+                    },
+                    {
+                        id: 2,
+                        description: 'Test Service B',
+                        quantity: 5,
+                        unitPrice: 3000,
+                        total: 15000
+                    }
+                ],
+                subtotal: 65000,
+                taxRate: 10,
+                taxAmount: 6500,
+                totalAmount: 71500,
+                paymentTerms: 'Net-30',
+                paymentNotes: 'Test order created by cache-clear tool',
+                status: 'Pending',
+                paymentStatus: 'Unpaid',
+                created: new Date().toISOString()
+            };
+            
+            orders.push(testOrder);
+            localStorage.setItem('orders', JSON.stringify(orders));
+            
+            console.log('✅ Test order created:', testOrder);
+            
+            result.innerHTML = `
+                <div class="success-icon">🎉</div>
+                <strong style="color: #2e7d32; font-size: 18px; display: block; text-align: center; margin-bottom: 15px;">
+                    Test Order Created Successfully!
+                </strong>
+                <div class="status-box">
+                    <div class="status-item">
+                        <span class="status-label">Order Number:</span>
+                        <span class="status-value">${orderNumber}</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">Customer:</span>
+                        <span class="status-value">${testOrder.customer}</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">Total Amount:</span>
+                        <span class="status-value">$${testOrder.totalAmount.toLocaleString()}</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">Status:</span>
+                        <span class="status-value">${testOrder.status}</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">Total Orders Now:</span>
+                        <span class="status-value">${orders.length}</span>
+                    </div>
+                </div>
+                <div style="margin-top: 20px; text-align: center;">
+                    <button class="button" onclick="window.location.href='orders.html'">
+                        🛒 View in Orders Page
+                    </button>
+                </div>
+            `;
+            result.classList.remove('error');
+            result.classList.add('show');
+        }
+        
+        function emergencyReset() {
+            const confirmed = confirm(
+                '⚠️ WARNING: This will delete ALL data including:\n\n' +
+                '• All RFQs\n' +
+                '• All Orders\n' +
+                '• All Customers\n' +
+                '• All Leads\n' +
+                '• All other data\n\n' +
+                'Are you absolutely sure?'
+            );
+            
+            if (confirmed) {
+                const doubleCheck = confirm('This cannot be undone! Proceed with reset?');
+                
+                if (doubleCheck) {
+                    localStorage.clear();
+                    alert('✅ All data has been cleared! The page will now refresh.');
+                    window.location.reload();
+                }
+            }
+        }
+        
+        // Auto-check status on load
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(checkStatus, 500);
+        });
+    </script>
+</body>
+</html>

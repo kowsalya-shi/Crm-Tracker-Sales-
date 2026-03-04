@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fix Login - CRM Tracker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 100px auto;
+            padding: 20px;
+            background: #0f172a;
+            color: #f1f5f9;
+            text-align: center;
+        }
+        .card {
+            background: #1e293b;
+            padding: 40px;
+            border-radius: 12px;
+        }
+        h1 { color: #3b82f6; }
+        button {
+            background: #1e40af;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 10px;
+            font-size: 16px;
+        }
+        button:hover { background: #1e3a8a; }
+        .success { color: #10b981; margin-top: 20px; }
+        .info {
+            background: #334155;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>🔧 Fix Login Issue</h1>
+        <p>Click the button below to reset and fix the login system</p>
+        
+        <button onclick="fixLogin()">Fix Login Now</button>
+        
+        <div id="status"></div>
+        
+        <div class="info">
+            <h3>What this does:</h3>
+            <p>✓ Clears old user data</p>
+            <p>✓ Recreates all users with correct passwords</p>
+            <p>✓ Initializes all companies</p>
+            <p>✓ Sets up demo data</p>
+        </div>
+        
+        <div class="info">
+            <h3>After clicking "Fix Login":</h3>
+            <p>1. Wait for success message</p>
+            <p>2. Go to <a href="login.html" style="color: #3b82f6;">Login Page</a></p>
+            <p>3. Use: admin@crm.com / admin123</p>
+        </div>
+    </div>
+
+    <script>
+        function fixLogin() {
+            const statusDiv = document.getElementById('status');
+            statusDiv.innerHTML = '<p>Fixing login system...</p>';
+            
+            try {
+                // Clear old data
+                localStorage.removeItem('users');
+                localStorage.removeItem('companies');
+                localStorage.removeItem('currentUser');
+                localStorage.removeItem('authToken');
+                
+                // Create companies
+                const companies = [
+                    {
+                        id: 1,
+                        name: 'Tech Solutions Inc',
+                        logo: 'https://via.placeholder.com/100x100?text=TS',
+                        industry: 'Technology',
+                        plan: 'Enterprise',
+                        status: 'Active',
+                        created: '2023-01-01'
+                    },
+                    {
+                        id: 2,
+                        name: 'Global Marketing Co',
+                        logo: 'https://via.placeholder.com/100x100?text=GM',
+                        industry: 'Marketing',
+                        plan: 'Professional',
+                        status: 'Active',
+                        created: '2023-02-15'
+                    },
+                    {
+                        id: 3,
+                        name: 'Finance Experts Ltd',
+                        logo: 'https://via.placeholder.com/100x100?text=FE',
+                        industry: 'Finance',
+                        plan: 'Business',
+                        status: 'Active',
+                        created: '2023-03-20'
+                    }
+                ];
+                localStorage.setItem('companies', JSON.stringify(companies));
+                
+                // Create users with passwords
+                const users = [
+                    // Super Admin
+                    { id: 1, companyId: null, name: 'Super Admin', email: 'superadmin@crm.com', password: 'super123', role: 'Super Admin', status: 'Active' },
+                    
+                    // Company 1 users
+                    { id: 2, companyId: 1, name: 'Admin User', email: 'admin@crm.com', password: 'admin123', role: 'Admin', status: 'Active' },
+                    { id: 3, companyId: 1, name: 'Manager User', email: 'manager@crm.com', password: 'manager123', role: 'Manager', status: 'Active' },
+                    { id: 4, companyId: 1, name: 'Sales Rep 1', email: 'sales@crm.com', password: 'sales123', role: 'Sales Executive', status: 'Active' },
+                    
+                    // Company 2 users
+                    { id: 5, companyId: 2, name: 'Marketing Admin', email: 'admin@marketing.com', password: 'admin123', role: 'Admin', status: 'Active' },
+                    { id: 6, companyId: 2, name: 'Marketing Manager', email: 'manager@marketing.com', password: 'manager123', role: 'Manager', status: 'Active' },
+                    
+                    // Company 3 users
+                    { id: 7, companyId: 3, name: 'Finance Admin', email: 'admin@finance.com', password: 'admin123', role: 'Admin', status: 'Active' }
+                ];
+                localStorage.setItem('users', JSON.stringify(users));
+                
+                statusDiv.innerHTML = `
+                    <div class="success">
+                        <h2>✓ Login Fixed Successfully!</h2>
+                        <p>All users have been created with correct passwords.</p>
+                        <h3>You can now login with:</h3>
+                        <p><strong>Email:</strong> admin@crm.com</p>
+                        <p><strong>Password:</strong> admin123</p>
+                        <br>
+                        <a href="login.html" style="display: inline-block; background: #1e40af; color: white; padding: 15px 30px; border-radius: 6px; text-decoration: none; margin-top: 20px;">
+                            Go to Login Page
+                        </a>
+                    </div>
+                `;
+                
+            } catch (error) {
+                statusDiv.innerHTML = '<p style="color: #ef4444;">Error: ' + error.message + '</p>';
+            }
+        }
+    </script>
+</body>
+</html>

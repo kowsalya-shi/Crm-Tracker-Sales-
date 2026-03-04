@@ -1,0 +1,142 @@
+================================================================================
+                    CRM TRACKER - HOW TO RUN
+================================================================================
+
+🚀 EASIEST WAY (RECOMMENDED):
+================================================================================
+1. Double-click "run.bat" file
+2. Browser will open automatically in 3 seconds
+3. Login with: admin@crm.com / admin123
+
+That's it! ✅
+
+
+📝 ALTERNATIVE METHODS:
+================================================================================
+
+METHOD 1: Command Prompt
+-------------------------
+1. Open Command Prompt in this folder
+2. Type: python -m http.server 8000
+3. Press Enter
+4. Open browser: http://localhost:8000/login.html
+
+
+METHOD 2: PowerShell
+--------------------
+1. Open PowerShell in this folder
+2. Type: python -m http.server 8000
+3. Press Enter
+4. Open browser: http://localhost:8000/login.html
+
+
+METHOD 3: VS Code Live Server
+------------------------------
+1. Install "Live Server" extension
+2. Right-click login.html
+3. Select "Open with Live Server"
+
+
+🔐 LOGIN CREDENTIALS:
+================================================================================
+Admin:    admin@crm.com    / admin123
+Manager:  manager@crm.com  / manager123
+Sales:    sales@crm.com    / sales123
+
+
+📱 ALL PAGES:
+================================================================================
+Login:      http://localhost:8000/login.html
+Dashboard:  http://localhost:8000/index.html
+Leads:      http://localhost:8000/leads.html
+Customers:  http://localhost:8000/customers.html
+Tasks:      http://localhost:8000/tasks.html
+Deals:      http://localhost:8000/deals.html
+Calendar:   http://localhost:8000/calendar.html
+Reports:    http://localhost:8000/reports.html
+Settings:   http://localhost:8000/settings.html
+
+
+🎯 QUICK TEST:
+================================================================================
+1. Start server (run.bat)
+2. Login as Admin
+3. Go to Leads page
+4. Click "Add Lead" button
+5. Fill form and save
+6. Click eye icon (👁️) to view lead details
+7. Go to Calendar to see proper calendar layout
+8. Go to Reports and click "Configure Power BI"
+
+
+🛠️ TROUBLESHOOTING:
+================================================================================
+
+Problem: "Python not found"
+Solution: Install Python from https://www.python.org/downloads/
+
+Problem: "Port 8000 already in use"
+Solution: Use different port: python -m http.server 8080
+          Then open: http://localhost:8080/login.html
+
+Problem: "Browser doesn't open"
+Solution: Manually open browser and go to:
+          http://localhost:8000/login.html
+
+Problem: "Page not loading"
+Solution: 
+  1. Check if server is running (command window should be open)
+  2. Try refreshing browser (F5)
+  3. Clear browser cache (Ctrl+Shift+R)
+
+
+🔄 TO STOP SERVER:
+================================================================================
+Press Ctrl+C in the command window
+OR
+Close the command window
+
+
+💾 DATA STORAGE:
+================================================================================
+- Currently uses browser localStorage
+- Data persists in your browser
+- No database needed for demo
+- To reset: Clear browser data
+
+
+📦 BACKEND (OPTIONAL):
+================================================================================
+To run Java backend:
+
+Prerequisites:
+- Java 17+
+- Maven
+- MySQL
+
+Commands:
+  cd backend
+  mvn clean install
+  mvn spring-boot:run
+
+Backend URL: http://localhost:8080
+
+
+✨ NEW FEATURES:
+================================================================================
+✅ Lead View Button - Click eye icon to see full lead details
+✅ Fixed Calendar - Proper grid layout with today highlighted
+✅ Power BI Integration - Configure in Reports page
+
+
+📞 NEED HELP?
+================================================================================
+1. Check server is running
+2. Check correct URL
+3. Press F12 to see browser console for errors
+4. Make sure JavaScript is enabled
+
+
+================================================================================
+                        ENJOY YOUR CRM TRACKER! 🎉
+================================================================================

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎯 Generate Demo Data</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+        }
+        
+        .icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 36px;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+        
+        .info-box {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+        
+        .info-box h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+        
+        .info-box ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .info-box li {
+            padding: 10px 0;
+            border-bottom: 1px solid #e0e0e0;
+            color: #555;
+            font-size: 15px;
+        }
+        
+        .info-box li:last-child {
+            border-bottom: none;
+        }
+        
+        .info-box li i {
+            color: #667eea;
+            margin-right: 10px;
+            width: 20px;
+        }
+        
+        .big-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 50px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 20px;
+            font-weight: 700;
+            margin: 10px;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .big-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
+        }
+        
+        .big-button.danger {
+            background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+        }
+        
+        .result {
+            margin-top: 30px;
+            padding: 20px;
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            border-radius: 10px;
+            display: none;
+            text-align: left;
+        }
+        
+        .result.show {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+        
+        .result.error {
+            background: #ffebee;
+            border-left-color: #f44336;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+        
+        .warning strong {
+            color: #856404;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .warning p {
+            color: #856404;
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="icon">🎯</div>
+        <h1>Generate Demo Data</h1>
+        <p class="subtitle">
+            Create complete demo records flowing through the entire CRM process<br>
+            Perfect for testing, demos, and presentations!
+        </p>
+        
+        <div class="info-box">
+            <h2>📊 What Will Be Created:</h2>
+            <ul>
+                <li><i class="fas fa-users"></i> <strong>5 Leads</strong> - Complete lead records with all fields</li>
+                <li><i class="fas fa-file-invoice"></i> <strong>4 RFQs</strong> - Request for Quotations in various stages</li>
+                <li><i class="fas fa-shopping-cart"></i> <strong>2 Orders</strong> - One completed, one in progress</li>
+                <li><i class="fas fa-credit-card"></i> <strong>2 Payments</strong> - One full payment, one partial</li>
+                <li><i class="fas fa-address-book"></i> <strong>5 Contacts</strong> - Primary contacts for each lead</li>
+                <li><i class="fas fa-tasks"></i> <strong>3 Tasks</strong> - Tasks for today and tomorrow</li>
+            </ul>
+        </div>
+        
+        <div class="warning">
+            <strong>⚠️ Important Notes:</strong>
+            <p>• This will ADD demo data to your existing records (won't delete anything)</p>
+            <p>• Demo data includes complete workflow: Lead → RFQ → Order → Payment</p>
+            <p>• Tasks will appear in both Tasks page and Calendar</p>
+            <p>• Perfect for client demos and testing features</p>
+        </div>
+        
+        <button class="big-button" onclick="generateData()">
+            ✨ Generate Demo Data
+        </button>
+        
+        <button class="big-button danger" onclick="clearAllData()">
+            🗑️ Clear All Data
+        </button>
+        
+        <div id="result" class="result"></div>
+        
+        <div style="margin-top: 40px; padding-top: 30px; border-top: 2px solid #e0e0e0;">
+            <p style="color: #999; font-size: 14px; margin-bottom: 15px;">
+                Navigate to pages to see the demo data:
+            </p>
+            <button class="big-button" style="font-size: 16px; padding: 15px 30px;" onclick="window.location.href='leads.html'">
+                📋 Leads
+            </button>
+            <button class="big-button" style="font-size: 16px; padding: 15px 30px;" onclick="window.location.href='tasks.html'">
+                ✅ Tasks
+            </button>
+            <button class="big-button" style="font-size: 16px; padding: 15px 30px;" onclick="window.location.href='calendar.html'">
+                📅 Calendar
+            </button>
+        </div>
+    </div>
+
+    <script src="js/demo-data-generator.js"></script>
+    <script>
+        function generateData() {
+            const result = document.getElementById('result');
+            
+            try {
+                console.log('🎯 Starting demo data generation...');
+                const data = generateDemoData();
+                
+                result.innerHTML = `
+                    <div style="text-align: center; margin-bottom: 20px;">
+                        <div style="font-size: 64px; margin-bottom: 15px;">🎉</div>
+                        <h2 style="color: #2e7d32; margin-bottom: 10px;">Demo Data Generated Successfully!</h2>
+                    </div>
+                    <div style="background: white; padding: 20px; border-radius: 10px; margin-top: 20px;">
+                        <h3 style="color: #667eea; margin-bottom: 15px;">📊 Summary:</h3>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="padding: 8px 0; border-bottom: 1px solid #f0f0f0;">
+                                <strong>Leads:</strong> ${data.leads.length} records
+                            </li>
+                            <li style="padding: 8px 0; border-bottom: 1px solid #f0f0f0;">
+                                <strong>RFQs:</strong> ${data.rfqs.length} records
+                            </li>
+                            <li style="padding: 8px 0; border-bottom: 1px solid #f0f0f0;">
+                                <strong>Orders:</strong> ${data.orders.length} records
+                            </li>
+                            <li style="padding: 8px 0; border-bottom: 1px solid #f0f0f0;">
+                                <strong>Payments:</strong> ${data.payments.length} records
+                            </li>
+                            <li style="padding: 8px 0; border-bottom: 1px solid #f0f0f0;">
+                                <strong>Contacts:</strong> ${data.contacts.length} records
+                            </li>
+                            <li style="padding: 8px 0;">
+                                <strong>Tasks:</strong> ${data.tasks.length} records
+                            </li>
+                        </ul>
+                    </div>
+                    <div style="margin-top: 20px; padding: 15px; background: #e3f2fd; border-radius: 8px;">
+                        <p style="color: #1976d2; margin: 0;">
+                            <i class="fas fa-info-circle"></i> 
+                            Navigate to any page to see the demo data in action!
+                        </p>
+                    </div>
+                `;
+                result.classList.remove('error');
+                result.classList.add('show');
+                
+            } catch (error) {
+                console.error('Error generating demo data:', error);
+                result.innerHTML = `
+                    <div style="text-align: center;">
+                        <div style="font-size: 64px; margin-bottom: 15px;">❌</div>
+                        <h2 style="color: #d32f2f; margin-bottom: 10px;">Error Generating Data</h2>
+                        <p style="color: #666;">${error.message}</p>
+                    </div>
+                `;
+                result.classList.add('error');
+                result.classList.add('show');
+            }
+        }
+        
+        function clearAllData() {
+            const confirmed = confirm(
+                '⚠️ WARNING: This will delete ALL data including:\n\n' +
+                '• All Leads\n' +
+                '• All RFQs\n' +
+                '• All Orders\n' +
+                '• All Payments\n' +
+                '• All Contacts\n' +
+                '• All Tasks\n' +
+                '• All Calendar Events\n\n' +
+                'This cannot be undone! Are you sure?'
+            );
+            
+            if (confirmed) {
+                const doubleCheck = confirm('Last chance! Really delete everything?');
+                
+                if (doubleCheck) {
+                    localStorage.clear();
+                    
+                    const result = document.getElementById('result');
+                    result.innerHTML = `
+                        <div style="text-align: center;">
+                            <div style="font-size: 64px; margin-bottom: 15px;">🗑️</div>
+                            <h2 style="color: #2e7d32; margin-bottom: 10px;">All Data Cleared!</h2>
+                            <p style="color: #666;">You can now generate fresh demo data or start from scratch.</p>
+                        </div>
+                    `;
+                    result.classList.remove('error');
+                    result.classList.add('show');
+                }
+            }
+        }
+    </script>
+</body>
+</html>
